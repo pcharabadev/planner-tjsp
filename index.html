@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe9fb">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planner TJSP">
+<title>Planner TJSP Oficial</title>
+<meta name="claude:search" content="Planner de estudos para o concurso de Oficial de Justiça do TJSP, do primeiro dia de estudo até a prova. Traz contagem regressiva, visão geral das disciplinas, calendários mensais, metas semanais, plano diário com caixas para marcar, controle de revisões espaçadas, registro de acertos em questões e checklist do dia da prova. Visual pastel e arredondado, no estilo de um planner de papelaria, pronto para imprimir em A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday, calm and encouraging, like a stationery planner
+   IDEA a printed pastel study planner with tabs, stickers and tick boxes
+   PICTURE the trail of every day until the exam, filling as days are ticked
+   COLOUR cream paper, plum-grey ink, pastel per subject, lavender leads
+   TYPE Fredoka (rounded display) + Nunito (rounded text)
+   LAYOUT cover band: countdown + trail; then sections in one column of cards; phone stacks */
+:root{color-scheme:light;--bg:#fbf8f3;--paper:#fff;--ink:#3b3647;--mut:#736c82;--line:#ece6dc;--lav:#8b74d6;--lavt:#efeafc;--peach:#f6c9b3;--sage:#a9c79f;--blue:#a9cdea;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:#8b74d633;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,ui-rounded,sans-serif;font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,calc(var(--sl) + 12px));padding-right:max(5vw,16px,calc(var(--sr) + 12px))}
+.cover{padding-top:calc(clamp(28px,4vw,56px) + var(--st))}
+#notas{padding-bottom:calc(clamp(28px,4vw,56px) + var(--sb))}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.lede{color:var(--mut);max-width:62ch;margin:8px 0 22px}
+button,.btn{font:700 15px Nunito,sans-serif;color:var(--ink);background:var(--lavt);border:1px solid #ddd3f6;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+@media(hover:hover){button:hover{background:#e4dcfa}}
+button:active{background:#ddd2f8}
+button{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b9a8ee;outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (orientation:landscape) and (max-height:500px){.big{font-size:84px}.nav{position:static}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:linear-gradient(180deg,#efe9fb 0%,#f7f1fb 70%,var(--bg) 100%)}
+.cv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.kick{font-weight:800;color:var(--lav);font-size:15px;margin:0 0 10px}
+.big{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(84px,13vw,148px);line-height:.9;color:#5d47a8;letter-spacing:-.03em}
+.big small{font-size:.32em;font-weight:500;color:var(--ink);letter-spacing:0;margin-left:8px}
+.when{font-size:18px;margin:12px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
+.st{background:#ffffffb8;border:1px solid #e6def7;border-radius:16px;padding:10px 14px}
+.st b{display:block;font-family:Fredoka,sans-serif;font-weight:500;font-size:26px;white-space:nowrap}
+.st span{font-size:13px;color:var(--mut)}
+.trail{background:var(--paper);border:1px solid #e6def7;border-radius:26px;padding:clamp(14px,2vw,22px)}
+.trh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.trh h3{font-size:19px}.pct{font-family:Fredoka,sans-serif;font-size:22px;color:#5d47a8}
+.tg{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+.wl{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);text-align:center}
+.wl span{display:flex;align-items:center;justify-content:center}
+.dots{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.dt{aspect-ratio:1;border-radius:32%;background:#f3f0f6;position:relative;font-size:11px;display:flex;align-items:center;justify-content:center;color:#ffffffee;font-weight:800}
+.dt.f1{background:#e6defa}.dt.f2{background:#dcebf8}.dt.f3{background:#fde3d6}
+.dt.f1.done{background:#8b74d6}.dt.f2.done{background:#5f9bd0}.dt.f3.done{background:#e58c66}
+.dt.part::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#ffffffd0;box-shadow:0 0 0 2px #0000000d}
+.dt.off{background:transparent;border:1.5px dashed #ddd5e6}
+.dt.pre{background:transparent}
+.dt.now{box-shadow:0 0 0 2.5px var(--ink)}
+.dt.prova{background:#f2a7bf;color:#fff;font-size:14px}
+.ml{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);margin:0 0 4px 28px;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.today{margin-top:16px}
+@media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band cover">
+ <div class="wrap cv">
+  <div>
+   <p class="kick">Concurso TJSP 2026 · Oficial de Justiça · Vunesp</p>
+   <h1 style="font-size:clamp(32px,4.4vw,46px)">Meu planner até a aprovação</h1>
+   <p class="when"><span class="big" id="cd">97<small>dias</small></span></p>
+   <p class="when" id="cdTxt">até a prova, domingo, 14 de março de 2027, à tarde</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="trail">
+   <div class="trh"><h3>Trilha até a prova</h3><span class="pct" id="pct">0% concluído</span></div>
+   <div class="ml" id="ml"></div>
+   <div class="tg">
+    <div class="wl"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+    <div class="dots" id="dots"></div>
+   </div>
+   <div class="leg"><span><i style="background:#8b74d6"></i>Base (dez–jan)</span><span><i style="background:#5f9bd0"></i>Consolidação (fev)</span><span><i style="background:#e58c66"></i>Reta final (mar)</span><span><i style="border:1.5px dashed #cfc5dc"></i>Folga</span><span><i style="background:#f2a7bf"></i>Prova</span></div>
+   <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Cada quadradinho é um dia. Ele enche quando você marca todas as tarefas daquele dia.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#fbf8f3ee;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px,calc(var(--sr) + 12px)) 10px max(5vw,16px,calc(var(--sl) + 12px));-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:1280px;margin:0 auto}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;touch-action:manipulation;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+@media(hover:hover){.nav a:hover{background:var(--lavt)}}
+.nav a:active{background:var(--lavt)}
+.nav .scroll::-webkit-scrollbar{display:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll">
+ <a href="#hoje">Hoje</a><a href="#geral">Visão geral</a><a href="#meses">Mês a mês</a><a href="#semanas">Semanas</a><a href="#diario">Planner diário</a><a href="#revisoes">Revisões</a><a href="#questoes">Questões</a><a href="#prova">Semana da prova</a><a href="#notas">Anotações</a>
+</div></nav>
+
+<style>
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.task{min-height:44px;touch-action:manipulation;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--t);margin-top:8px;cursor:pointer}
+.task input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--k);cursor:pointer}
+.task .tt{font-weight:700;line-height:1.35}
+.task .ty{font-size:13px;color:var(--mut)}
+.task .mn{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap;padding-top:2px}
+.task.ok .tt{text-decoration:line-through;text-decoration-color:#0003;color:#3b364799}
+.revbox{border:1.5px dashed #d9d0ea;border-radius:14px;padding:8px 12px 10px;margin-top:8px}
+.revbox .h{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mut)}
+.rv{display:grid;grid-template-columns:24px auto minmax(0,1fr);gap:8px;align-items:center;font-size:14px;padding:6px 0;min-height:44px;cursor:pointer;touch-action:manipulation}
+.rv input{width:20px;height:20px;margin:1px 0 0;accent-color:#8b74d6}
+.rv .tag{font-weight:800;font-size:12px;border-radius:8px;padding:1px 7px;background:#efeafc;color:#5d47a8;white-space:nowrap}
+.rv.ok span:last-child{text-decoration:line-through;color:#3b364788}
+.hoje{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.hoje .note{background:#fff7ef;border-color:#f7e2d2}
+@media(max-width:760px){.hoje{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hoje"><div class="wrap">
+ <h2 id="hojeT">Hoje</h2>
+ <p class="lede" id="hojeL"></p>
+ <div class="hoje">
+  <div class="card" id="hojeBox"></div>
+  <div class="card note">
+   <h3>Como funciona cada dia</h3>
+   <p style="margin:10px 0 6px"><b>Segunda a sexta (2h)</b></p>
+   <p style="margin:0">20 min de revisões que vencem no dia → 50 min no bloco 1 → 50 min no bloco 2. Nos últimos 15 min de cada bloco, faça questões da Vunesp sobre o que acabou de estudar.</p>
+   <p style="margin:14px 0 6px"><b>Sábado (1h30, de manhã)</b></p>
+   <p style="margin:0">Revisões do dia + questões da semana. A partir de 23/01, 30 min viram treino de discursiva. Em semana de simulado, o sábado é a parte 1 do simulado.</p>
+   <p style="margin:14px 0 6px"><b>Domingo</b></p>
+   <p style="margin:0">Descanso. Use só para repor o que ficou atrasado na semana.</p>
+   <p style="margin:14px 0 6px"><b>Aula do dia</b></p>
+   <p style="margin:0">Cada cartão de dia tem o botão "Aula do dia": explicação completa, revisão rápida, questões e gabarito comentado. O sábado é o simulado semanal.</p>
+   <p style="margin:14px 0 0;font-size:14px;color:var(--mut)">Pausas de fim de ano: 24 e 25/12, e de 31/12 a 4/01.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.ov{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
+.dr{display:grid;grid-template-columns:minmax(9.5em,1.1fr) minmax(0,1.6fr) auto auto;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.dr:first-of-type{border-top:0}
+.bar{height:12px;border-radius:99px;background:#f4f1f7;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--k)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:700;font-size:14px}
+.bk{font-weight:800;font-size:14px;color:var(--mut);margin:18px 0 2px}
+.bk:first-child{margin-top:0}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}
+.rule b.n{font-family:Fredoka,sans-serif;font-weight:500;font-size:28px;color:#5d47a8;min-width:2.6em;white-space:nowrap}
+@media(max-width:860px){.ov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.dr{grid-template-columns:minmax(0,1fr) auto auto}.dr .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="geral" style="background:#f6f2fb"><div class="wrap">
+ <h2>Português e Específicos decidem a prova</h2>
+ <p class="lede">São 70 questões de mesmo valor, mais 2 discursivas. Os 40 de Específicos e os 15 de Português eliminam quem não acerta metade, por isso ficam com a maior parte das horas.</p>
+ <div class="ov">
+  <div class="card">
+   <div class="dr" style="font-size:13px;color:var(--mut);font-weight:800;padding-top:0"><span>Disciplina</span><span>Peso na prova</span><span class="num">Questões</span><span class="num">Horas</span></div>
+   <div id="ovRows"></div>
+  </div>
+  <div class="card">
+   <h3>O que o edital exige</h3>
+   <div style="margin-top:8px">
+    <div class="rule"><b class="n">8/15</b><span>Mínimo em Português (Bloco I): metade das questões.</span></div>
+    <div class="rule"><b class="n">20/40</b><span>Mínimo em Específicos (Bloco II): metade das questões.</span></div>
+    <div class="rule"><b class="n">35/70</b><span>Nota final de pelo menos 5. Conhecimentos Gerais (Bloco III) só classifica.</span></div>
+    <div class="rule"><b class="n">24/40</b><span>Mínimo na discursiva: 2 questões sobre Específicos (19,2 para vagas reservadas).</span></div>
+    <div class="rule"><b class="n">5 h</b><span>Tempo total para a objetiva e a discursiva, no período da tarde.</span></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ph{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.cal .wd{font-size:12px;color:var(--mut);text-align:center;font-weight:700}
+.cd{border-radius:12px;background:#faf8fc;min-height:52px;padding:4px 5px;display:flex;flex-direction:column;gap:3px}
+.cd .d{font-size:13px;font-weight:800}
+.cd .ds{display:flex;flex-wrap:wrap;gap:3px}.cd .ds i{width:9px;height:9px;border-radius:50%}
+.cd.off{background:transparent;border:1.5px dashed #e6dfee;color:#b5adc2}
+.cd.no{background:transparent}
+.cd.key{background:#fde8ef}.cd .kt{font-size:11px;line-height:1.15;font-weight:700;color:#b3506f}
+.cd.done{background:#efeafc}
+.msum{font-size:14px;color:var(--mut);margin:12px 0 0}
+@media(max-width:820px){.mg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.cd{min-height:44px}.cd .kt{display:none}}
+</style>
+<section class="band" id="meses"><div class="wrap">
+ <h2>Mês a mês: base, consolidação e reta final</h2>
+ <p class="lede">Dezembro e janeiro cobrem o edital pela primeira vez. Fevereiro fecha o conteúdo novo até 26/02 com discursiva todo sábado. Março é só revisão, questões e simulados. As bolinhas mostram as disciplinas de cada dia.</p>
+ <div class="mg" id="months"></div>
+</div></section>
+
+<style>
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(8em,14em);gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wn{font-family:Fredoka,sans-serif;font-weight:500;font-size:30px;color:#5d47a8;width:1.6em;text-align:center}
+.wm b{display:block;font-size:16px}.wm span{font-size:14px;color:var(--mut)}
+.wp{display:flex;gap:10px;align-items:center}.wp .bar{flex:1}
+.wchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+@media(max-width:640px){.wk{grid-template-columns:auto minmax(0,1fr)}.wp{grid-column:1/-1}}
+</style>
+<section class="band" id="semanas" style="background:#f2f7f1"><div class="wrap">
+ <h2>Semana a semana</h2>
+ <p class="lede">Cada semana tem uma meta. A barra enche conforme você marca as tarefas no planner diário.</p>
+ <div class="card" id="weeks"></div>
+</div></section>
+
+<style>
+.dtool{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+details.wkd{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+details.wkd>summary{list-style:none;cursor:pointer;min-height:44px;touch-action:manipulation;padding:16px clamp(16px,2.4vw,24px);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+details.wkd>summary::-webkit-details-marker{display:none}
+details.wkd>summary h3::before{content:"▸ ";color:var(--lav)}
+details.wkd[open]>summary h3::before{content:"▾ "}
+.sm2{font-size:14px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding:0 clamp(12px,2vw,20px) 18px}
+.day{border:1px solid var(--line);border-radius:18px;padding:14px;break-inside:avoid;background:#fff}
+.day.is-today{border:2px solid #8b74d6;box-shadow:0 6px 18px #8b74d61f}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dh b{font-family:Fredoka,sans-serif;font-weight:500;font-size:18px}
+.day.offd{background:transparent;border-style:dashed;color:var(--mut)}
+.day.prv{background:#fde8ef;border-color:#f6c6d6}
+</style>
+<section class="band" id="diario"><div class="wrap">
+ <h2>Planner diário</h2>
+ <p class="lede">Tópicos exatos do edital, com tipo de atividade e tempo. Marque cada tarefa ao terminar; suas marcações ficam salvas neste navegador.</p>
+ <div class="dtool"><button id="goToday">Ir para hoje</button><button id="openAll">Abrir todas as semanas</button><button id="closeAll">Fechar todas</button></div>
+ <div id="daily"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:13px;color:var(--mut);text-align:left;font-weight:800;padding:8px;border-bottom:1.5px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.c{white-space:nowrap}
+td.c label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;min-width:44px;padding:0 4px;touch-action:manipulation}
+td.c input{width:22px;height:22px;accent-color:#8b74d6}
+.gh td{background:var(--t);font-weight:800;border-bottom:0}
+.rf{font-size:12px;color:var(--mut)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:700;font-size:13px}.stack .gh td::before{content:none}}
+</style>
+<section class="band" id="revisoes" style="background:#f6f2fb"><div class="wrap">
+ <h2>Controle de revisões</h2>
+ <p class="lede">Cada tópico volta 1, 7 e 30 dias depois (no máximo 6 revisões por dia, para não sobrecarregar). Tópicos estudados a partir do fim de janeiro têm a revisão de 30 dias substituída pela revisão geral de março. Marcar aqui também marca no planner diário.</p>
+ <div class="card"><div class="scroll"><table class="stack" id="revT"><thead><tr><th>Tópico</th><th>Estudado</th><th>24 h</th><th>7 dias</th><th>30 dias</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<style>
+.qg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+form.qf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form.qf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+form.qf .w{grid-column:1/-1}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date],input[type=number],select,textarea{font-size:16px;font-family:Nunito,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #e1d9ec;border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.qr{display:grid;grid-template-columns:minmax(7.5em,1fr) minmax(0,1.6fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.qr .bar{position:relative;overflow:visible}.qr .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#3b364766}
+.empty{color:var(--mut);font-size:15px;padding:12px 0}
+.log{max-height:260px;overflow:auto;margin-top:14px}
+.x{background:none;border:0;min-height:44px;min-width:44px;padding:4px 8px;color:var(--mut);font-size:18px}
+@media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="questoes"><div class="wrap">
+ <h2>Tracker de questões</h2>
+ <p class="lede">Anote cada bateria de questões. A linha no meio de cada barra marca 50%, o mínimo para não ser eliminado em Português e Específicos; mire em 70% ou mais.</p>
+ <div class="qg">
+  <div class="card">
+   <h3>Registrar bateria</h3>
+   <form class="qf" id="qf" style="margin-top:12px">
+    <label>Data<input type="date" id="qDate" required></label>
+    <label>Disciplina<select id="qDisc"></select></label>
+    <label>Acertos<input type="number" id="qOk" min="0" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" required></label>
+    <label>Questões feitas<input type="number" id="qTot" min="1" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" required></label>
+    <div class="w"><button type="submit">Adicionar</button> <span id="qMsg" class="sm2"></span></div>
+   </form>
+   <div class="log" id="qLog"></div>
+  </div>
+  <div class="card">
+   <h3 id="qHead">Aproveitamento por disciplina</h3>
+   <div id="qSum" style="margin-top:8px"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ck{min-height:44px;touch-action:manipulation;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.ck:first-of-type{border-top:0}
+.ck input{width:22px;height:22px;accent-color:#d67793;margin-top:1px}
+.ck small{display:block;color:var(--mut);font-size:14px}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin-top:10px}
+.tl b{font-family:Fredoka,sans-serif;font-weight:500;font-size:20px;color:#b3506f;white-space:nowrap}
+@media(max-width:820px){.pv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="prova" style="background:#fdf0f3"><div class="wrap">
+ <h2>Semana da prova: 8 a 14 de março</h2>
+ <p class="lede">Nada de conteúdo novo. Revisão leve, uma discursiva cronometrada na quinta e sono em dia. As regras abaixo são as do edital.</p>
+ <div class="pv">
+  <div class="card">
+   <h3>Checklist</h3>
+   <div style="margin-top:8px" id="ckl"></div>
+  </div>
+  <div class="card">
+   <h3>Estratégia para as 5 horas</h3>
+   <div class="tl">
+    <b>2h30</b><span>Objetiva: comece por Específicos e Português (os blocos que eliminam), depois Conhecimentos Gerais.</span>
+    <b>1h45</b><span>Discursiva: rascunho rápido com os artigos de lei, depois texto definitivo, claro e objetivo.</span>
+    <b>30 min</b><span>Passar o gabarito com calma e conferir a folha da discursiva.</span>
+   </div>
+   <h3 style="margin-top:22px">Na discursiva, nota zero se…</h3>
+   <ul style="margin:8px 0 0;padding-left:20px">
+    <li>aparecer nome, rubrica, assinatura ou qualquer marca que identifique você;</li>
+    <li>usar corretor de texto ou marca-texto;</li>
+    <li>escrever fora do espaço do texto definitivo ou deixar em branco;</li>
+    <li>a letra estiver ilegível. Trecho a lápis ou rasurado é ignorado.</li>
+   </ul>
+   <p style="font-size:14px;color:var(--mut);margin:16px 0 0">Gabarito previsto para 17/03/2027.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.nt textarea{min-height:220px;line-height:1.7;resize:vertical;background:repeating-linear-gradient(#fff 0 26px,#efe9f6 26px 27px);background-attachment:local}
+</style>
+<section class="band nt" id="notas"><div class="wrap">
+ <h2>Anotações</h2>
+ <p class="lede">Dúvidas, artigos que você sempre erra, links de aulas. Fica salvo neste navegador.</p>
+ <div class="card"><textarea id="notes" aria-label="Anotações" placeholder="Ex.: revisar o prazo de citação por hora certa…"></textarea></div>
+ <p style="font-size:13px;color:var(--mut);margin:18px 0 0">Plano montado a partir do Edital de Abertura n.º 01/2026 do TJSP (Anexo VIII). Confira sempre as publicações oficiais no DJE e na área do candidato da Vunesp.</p>
+</div></section>
+
+<style>
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:12px}
+ .nav,.dtool,form.qf,#goToday,.x{display:none!important}
+ .band{padding:10px 0;background:#fff!important}
+ #geral,#meses,#semanas,#diario,#revisoes,#questoes,#prova,#notas{break-before:page}
+ .card,.day,.wk,.dr{break-inside:avoid}
+ details.wkd{break-inside:auto}
+ .cover{background:#f4f0fb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .log{max-height:none}
+}
+</style>
+
+
+<style>
+.lsn{margin-top:10px;width:100%;background:#fff;border:1.5px solid #cfc3f3;color:#5d47a8}
+.lsn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#8b74d6;margin-right:8px;vertical-align:0}
+.nolsn{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.lv{position:fixed;inset:0;z-index:50;background:#3b364766;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(16px,var(--st)) max(12px,var(--sr)) max(16px,var(--sb)) max(12px,var(--sl))}
+.lv[hidden]{display:none}
+.lvbox{background:var(--bg);border-radius:24px;width:min(860px,100%);margin:auto 0;box-shadow:0 20px 60px #3b364740}
+.lvh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,3vw,28px);background:#efe9fbf2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:24px 24px 0 0;border-bottom:1px solid #e3dbf5}
+.lvh h3{font-size:clamp(20px,3vw,26px)}
+.lvn{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(16px,3vw,28px) 0;scrollbar-width:none}
+.lvn::-webkit-scrollbar{display:none}
+.lvn a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.lvs{padding:8px clamp(16px,3vw,28px) 4px}
+.lvs>h3{font-size:22px;margin:18px 0 10px}
+.aula{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);margin-bottom:16px}
+.aula h4{font-family:Fredoka,Nunito,sans-serif;font-weight:500;font-size:20px;margin:22px 0 8px}
+.aula h4:first-of-type{margin-top:8px}
+.aula p,.aula li{max-width:70ch}
+.aula ul,.aula ol{padding-left:22px}
+.aula li{margin:4px 0}
+.aula code{overflow-wrap:anywhere;background:#f3f0f6;border-radius:6px;padding:1px 6px;font-size:14px}
+.aula table{margin:10px 0}
+.pg{background:#fff4e8;border-left:4px solid #f0a873;border-radius:12px;padding:10px 14px}
+.ttl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.txt{background:#fbfaf6;border:1px dashed #ded5c6;border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.txt p{margin:0 0 10px}
+.qc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.qm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.qm b{color:var(--ink);font-size:15px}
+.qe{font-weight:700;margin:0 0 10px}
+.alt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;background:#faf8fc;border:1.5px solid #ece6f4;border-radius:14px;padding:10px 12px;margin-top:6px;font:15px/1.45 Nunito,sans-serif;color:var(--ink);min-height:44px;cursor:pointer;touch-action:manipulation}
+.alt .lt{font-weight:800;color:#5d47a8}
+.alt[aria-pressed=true]{background:#efeafc;border-color:#8b74d6}
+.alt.ok{background:#e3eedf;border-color:#6f9a63}.alt.bad{background:#fbe3ea;border-color:#d67793}
+.fb{margin:8px 0 0;font-size:14px;border-radius:12px;padding:8px 12px;background:#f6f3fa}
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+.score{font-family:Fredoka,sans-serif;font-size:28px;color:#5d47a8}
+.gi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.gi ul{list-style:none;padding:0;margin:8px 0 0}
+.gi li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #f1ecf6;font-size:15px}
+.gi li:first-child{border-top:0}
+.gi .mk{font-weight:800;white-space:nowrap}
+.gi li.c .mk{color:#4f8a45}.gi li.x .mk{color:#c25a7a}
+@media print{.lv,.lsn,.nolsn{display:none!important}}
+</style>
+<div class="lv" id="lv" hidden role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="lvbox">
+ <header class="lvh"><div><span class="sm2" id="lvD"></span><h3 id="lvT">Aula do dia</h3></div><button id="lvX">Fechar</button></header>
+ <nav class="lvn" id="lvN"></nav>
+ <div id="lvB"><p class="lvs">Carregando…</p></div>
+</div></div>
+
+<script type="application/json" id="data">{"plan": [{"date": "2026-12-08", "kind": "study", "sat": false, "items": [{"id": "pc1", "d": "pc", "t": "Normas fundamentais e aplicação (arts. 1º a 11, 13 a 15)", "ty": "Teoria + questões", "m": 50}, {"id": "pt1", "d": "pt", "t": "Interpretação: compreensão, informações literais e inferências", "ty": "Teoria + questões", "m": 50}]}, {"date": "2026-12-09", "kind": "study", "sat": false, "items": [{"id": "pp1", "d": "pp", "t": "Ação penal (arts. 24 a 42)", "ty": "Teoria + questões", "m": 50}, {"id": "mt1", "d": "mt", "t": "Operações com números reais, MMC e MDC", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r24h-pc1", "u": "pc1", "tag": "24h"}, {"id": "r24h-pt1", "u": "pt1", "tag": "24h"}]}, {"date": "2026-12-10", "kind": "study", "sat": false, "items": [{"id": "pe1", "d": "pe", "t": "Aplicação da lei penal (arts. 1º a 12)", "ty": "Teoria + questões", "m": 50}, {"id": "ns1", "d": "ns", "t": "Normas da Corregedoria: Tomo I, Cap. I (arts. 1º a 4º) e Cap. III (arts. 33, 47, 49, 105 a 110)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r24h-pp1", "u": "pp1", "tag": "24h"}, {"id": "r24h-mt1", "u": "mt1", "tag": "24h"}]}, {"date": "2026-12-11", "kind": "study", "sat": false, "items": [{"id": "ci1", "d": "ci", "t": "LINDB (Decreto-Lei 4.657/1942)", "ty": "Teoria + questões", "m": 50}, {"id": "pt2", "d": "pt", "t": "Ponto de vista do autor; textos verbais, não verbais, literários e não literários", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r24h-pe1", "u": "pe1", "tag": "24h"}, {"id": "r24h-ns1", "u": "ns1", "tag": "24h"}]}, {"date": "2026-12-12", "kind": "study", "sat": true, "items": [{"id": "q2026-12-12", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 70}], "rev": [{"id": "r24h-ci1", "u": "ci1", "tag": "24h"}, {"id": "r24h-pt2", "u": "pt2", "tag": "24h"}]}, {"date": "2026-12-13", "kind": "off", "items": []}, {"date": "2026-12-14", "kind": "study", "sat": false, "items": [{"id": "co1", "d": "co", "t": "Princípios fundamentais (arts. 1º a 4º) e art. 5º, parte 1", "ty": "Teoria + questões", "m": 50}, {"id": "in1", "d": "in", "t": "Windows 10+: pastas, arquivos, atalhos, área de transferência", "ty": "Teoria + questões", "m": 50}]}, {"date": "2026-12-15", "kind": "study", "sat": false, "items": [{"id": "pc2", "d": "pc", "t": "Jurisdição e competência (arts. 16 a 18, 21 a 27, 36, 42 a 53)", "ty": "Teoria + questões", "m": 50}, {"id": "at1", "d": "at", "t": "Estatuto da Pessoa com Deficiência (Lei 13.146/15): arts. 1º a 13", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc1", "u": "pc1", "tag": "7d"}, {"id": "r7d-pt1", "u": "pt1", "tag": "7d"}, {"id": "r24h-co1", "u": "co1", "tag": "24h"}, {"id": "r24h-in1", "u": "in1", "tag": "24h"}]}, {"date": "2026-12-16", "kind": "study", "sat": false, "items": [{"id": "ad1", "d": "ad", "t": "Lei 10.261/68: arts. 1º, 3º, 4º, 11, 13, 14, 46, 47, 57, 78", "ty": "Teoria + questões", "m": 50}, {"id": "pt3", "d": "pt", "t": "Estruturação do texto: relações entre ideias e coesão", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pp1", "u": "pp1", "tag": "7d"}, {"id": "r7d-mt1", "u": "mt1", "tag": "7d"}, {"id": "r24h-pc2", "u": "pc2", "tag": "24h"}, {"id": "r24h-at1", "u": "at1", "tag": "24h"}]}, {"date": "2026-12-17", "kind": "study", "sat": false, "items": [{"id": "pp2", "d": "pp", "t": "Competência (arts. 61 a 74) e art. 112", "ty": "Teoria + questões", "m": 50}, {"id": "mt2", "d": "mt", "t": "Razão, proporção e regra de três simples e composta", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pe1", "u": "pe1", "tag": "7d"}, {"id": "r7d-ns1", "u": "ns1", "tag": "7d"}, {"id": "r24h-ad1", "u": "ad1", "tag": "24h"}, {"id": "r24h-pt3", "u": "pt3", "tag": "24h"}]}, {"date": "2026-12-18", "kind": "study", "sat": false, "items": [{"id": "pe2", "d": "pe", "t": "Ação penal (arts. 100 a 106) e extinção da punibilidade (arts. 107 a 120)", "ty": "Teoria + questões", "m": 50}, {"id": "pt4", "d": "pt", "t": "Significação contextual, sinônimos, antônimos, sentido próprio e figurado", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ci1", "u": "ci1", "tag": "7d"}, {"id": "r7d-pt2", "u": "pt2", "tag": "7d"}, {"id": "r24h-pp2", "u": "pp2", "tag": "24h"}, {"id": "r24h-mt2", "u": "mt2", "tag": "24h"}]}, {"date": "2026-12-19", "kind": "study", "sat": true, "items": [{"id": "q2026-12-19", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 70}], "rev": [{"id": "r24h-pe2", "u": "pe2", "tag": "24h"}, {"id": "r24h-pt4", "u": "pt4", "tag": "24h"}]}, {"date": "2026-12-20", "kind": "off", "items": []}, {"date": "2026-12-21", "kind": "study", "sat": false, "items": [{"id": "ns2", "d": "ns", "t": "Normas da Corregedoria: Cap. IV (arts. 196 XX, 282 §1º, 310, 315, 410, 436, 436-A, 439, 440, 440-A)", "ty": "Teoria + questões", "m": 50}, {"id": "pc3", "d": "pc", "t": "Competência (arts. 64 a 66) e capacidade processual (arts. 70 a 76)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-co1", "u": "co1", "tag": "7d"}, {"id": "r7d-in1", "u": "in1", "tag": "7d"}]}, {"date": "2026-12-22", "kind": "study", "sat": false, "items": [{"id": "ci2", "d": "ci", "t": "Pessoas naturais (arts. 1º a 25)", "ty": "Teoria + questões", "m": 50}, {"id": "mt3", "d": "mt", "t": "Porcentagem e juros simples", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc2", "u": "pc2", "tag": "7d"}, {"id": "r7d-at1", "u": "at1", "tag": "7d"}, {"id": "r24h-ns2", "u": "ns2", "tag": "24h"}, {"id": "r24h-pc3", "u": "pc3", "tag": "24h"}]}, {"date": "2026-12-23", "kind": "study", "sat": false, "items": [{"id": "pp3", "d": "pp", "t": "Medidas assecuratórias (arts. 125 a 131), prova (156) e interrogatório (185)", "ty": "Teoria + questões", "m": 50}, {"id": "pt5", "d": "pt", "t": "Classes de palavras: substantivo, adjetivo, artigo, numeral", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ad1", "u": "ad1", "tag": "7d"}, {"id": "r7d-pt3", "u": "pt3", "tag": "7d"}, {"id": "r24h-ci2", "u": "ci2", "tag": "24h"}, {"id": "r24h-mt3", "u": "mt3", "tag": "24h"}]}, {"date": "2026-12-24", "kind": "off", "items": []}, {"date": "2026-12-25", "kind": "off", "items": []}, {"date": "2026-12-26", "kind": "study", "sat": true, "items": [{"id": "q2026-12-26", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 70}], "rev": [{"id": "r7d-pp2", "u": "pp2", "tag": "7d"}, {"id": "r7d-mt2", "u": "mt2", "tag": "7d"}, {"id": "r7d-pe2", "u": "pe2", "tag": "7d"}, {"id": "r7d-pt4", "u": "pt4", "tag": "7d"}, {"id": "r24h-pp3", "u": "pp3", "tag": "24h"}, {"id": "r24h-pt5", "u": "pt5", "tag": "24h"}]}, {"date": "2026-12-27", "kind": "off", "items": []}, {"date": "2026-12-28", "kind": "study", "sat": false, "items": [{"id": "pc4", "d": "pc", "t": "Deveres das partes, despesas e honorários (arts. 77 a 85) e gratuidade (arts. 98 a 102)", "ty": "Teoria + questões", "m": 50}, {"id": "in2", "d": "in", "t": "Word: edição, formatação, parágrafos, fontes, colunas, marcadores", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ns2", "u": "ns2", "tag": "7d"}, {"id": "r7d-pc3", "u": "pc3", "tag": "7d"}]}, {"date": "2026-12-29", "kind": "study", "sat": false, "items": [{"id": "pe3", "d": "pe", "t": "Homicídio (art. 121) e lesão corporal (art. 129)", "ty": "Teoria + questões", "m": 50}, {"id": "pt6", "d": "pt", "t": "Classes de palavras: pronome", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ci2", "u": "ci2", "tag": "7d"}, {"id": "r7d-mt3", "u": "mt3", "tag": "7d"}, {"id": "r24h-pc4", "u": "pc4", "tag": "24h"}, {"id": "r24h-in2", "u": "in2", "tag": "24h"}]}, {"date": "2026-12-30", "kind": "study", "sat": false, "items": [{"id": "ns3", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 994 a 1.030)", "ty": "Teoria + questões", "m": 50}, {"id": "mt4", "d": "mt", "t": "Médias simples e ponderada; tabelas e gráficos", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pp3", "u": "pp3", "tag": "7d"}, {"id": "r7d-pt5", "u": "pt5", "tag": "7d"}, {"id": "r24h-pe3", "u": "pe3", "tag": "24h"}, {"id": "r24h-pt6", "u": "pt6", "tag": "24h"}]}, {"date": "2026-12-31", "kind": "off", "items": []}, {"date": "2027-01-01", "kind": "off", "items": []}, {"date": "2027-01-02", "kind": "off", "items": []}, {"date": "2027-01-03", "kind": "off", "items": []}, {"date": "2027-01-04", "kind": "off", "items": []}, {"date": "2027-01-05", "kind": "study", "sat": false, "items": [{"id": "co2", "d": "co", "t": "Art. 5º, parte 2: garantias e remédios constitucionais", "ty": "Teoria + questões", "m": 50}, {"id": "at2", "d": "at", "t": "Estatuto da Pessoa com Deficiência: arts. 34 a 38 e 79 a 87", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc4", "u": "pc4", "tag": "7d"}, {"id": "r7d-in2", "u": "in2", "tag": "7d"}, {"id": "r7d-pe3", "u": "pe3", "tag": "7d"}, {"id": "r7d-pt6", "u": "pt6", "tag": "7d"}, {"id": "r24h-ns3", "u": "ns3", "tag": "24h"}, {"id": "r24h-mt4", "u": "mt4", "tag": "24h"}]}, {"date": "2027-01-06", "kind": "study", "sat": false, "items": [{"id": "ci3", "d": "ci", "t": "Pessoas jurídicas (arts. 40 a 45, 49, 50, 53, 62) e domicílio (arts. 70 a 78)", "ty": "Teoria + questões", "m": 50}, {"id": "pc5", "d": "pc", "t": "Sucessão das partes (arts. 110 e 111) e intervenção de terceiros (arts. 125 a 135)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ns3", "u": "ns3", "tag": "7d"}, {"id": "r7d-mt4", "u": "mt4", "tag": "7d"}, {"id": "r24h-co2", "u": "co2", "tag": "24h"}, {"id": "r24h-at2", "u": "at2", "tag": "24h"}]}, {"date": "2027-01-07", "kind": "study", "sat": false, "items": [{"id": "pp4", "d": "pp", "t": "Testemunhas (arts. 202 a 204, 218 a 225)", "ty": "Teoria + questões", "m": 50}, {"id": "pt7", "d": "pt", "t": "Classes de palavras: verbo", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc1", "u": "pc1", "tag": "30d"}, {"id": "r30d-pt1", "u": "pt1", "tag": "30d"}, {"id": "r24h-ci3", "u": "ci3", "tag": "24h"}, {"id": "r24h-pc5", "u": "pc5", "tag": "24h"}]}, {"date": "2027-01-08", "kind": "study", "sat": false, "items": [{"id": "ad2", "d": "ad", "t": "Lei 10.261/68: arts. 110, 120, 127, 176, 241 a 243, 251", "ty": "Teoria + questões", "m": 50}, {"id": "in3", "d": "in", "t": "Word: tabelas, quebras, numeração, legendas, índices, objetos, campos", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pp1", "u": "pp1", "tag": "30d"}, {"id": "r30d-mt1", "u": "mt1", "tag": "30d"}, {"id": "r24h-pp4", "u": "pp4", "tag": "24h"}, {"id": "r24h-pt7", "u": "pt7", "tag": "24h"}]}, {"date": "2027-01-09", "kind": "study", "sat": true, "items": [{"id": "q2027-01-09", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 70}], "rev": [{"id": "r30d-pe1", "u": "pe1", "tag": "30d"}, {"id": "r30d-ns1", "u": "ns1", "tag": "30d"}, {"id": "r24h-ad2", "u": "ad2", "tag": "24h"}, {"id": "r24h-in3", "u": "in3", "tag": "24h"}]}, {"date": "2027-01-10", "kind": "off", "items": []}, {"date": "2027-01-11", "kind": "study", "sat": false, "items": [{"id": "pe4", "d": "pe", "t": "Violação de domicílio (art. 150) e de segredo profissional (art. 154)", "ty": "Teoria + questões", "m": 50}, {"id": "pt8", "d": "pt", "t": "Classes de palavras: advérbio, preposição, conjunção", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ci1", "u": "ci1", "tag": "30d"}, {"id": "r30d-pt2", "u": "pt2", "tag": "30d"}]}, {"date": "2027-01-12", "kind": "study", "sat": false, "items": [{"id": "pc6", "d": "pc", "t": "Juiz (arts. 139 a 143), oficial de justiça e depositário (arts. 149 a 155, 159 a 161)", "ty": "Teoria + questões", "m": 50}, {"id": "mt5", "d": "mt", "t": "Equações do 1º e 2º graus e sistemas do 1º grau", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-co2", "u": "co2", "tag": "7d"}, {"id": "r7d-at2", "u": "at2", "tag": "7d"}, {"id": "r24h-pe4", "u": "pe4", "tag": "24h"}, {"id": "r24h-pt8", "u": "pt8", "tag": "24h"}]}, {"date": "2027-01-13", "kind": "study", "sat": false, "items": [{"id": "ns4", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 1.031 a 1.060)", "ty": "Teoria + questões", "m": 50}, {"id": "pt9", "d": "pt", "t": "Concordância verbal", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-co1", "u": "co1", "tag": "30d"}, {"id": "r30d-in1", "u": "in1", "tag": "30d"}, {"id": "r7d-ci3", "u": "ci3", "tag": "7d"}, {"id": "r7d-pc5", "u": "pc5", "tag": "7d"}, {"id": "r24h-pc6", "u": "pc6", "tag": "24h"}, {"id": "r24h-mt5", "u": "mt5", "tag": "24h"}]}, {"date": "2027-01-14", "kind": "study", "sat": false, "items": [{"id": "pp5", "d": "pp", "t": "Busca e apreensão (arts. 240 a 250) e art. 274", "ty": "Teoria + questões", "m": 50}, {"id": "ci4", "d": "ci", "t": "Bens (arts. 79 a 103)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc2", "u": "pc2", "tag": "30d"}, {"id": "r30d-at1", "u": "at1", "tag": "30d"}, {"id": "r7d-pp4", "u": "pp4", "tag": "7d"}, {"id": "r7d-pt7", "u": "pt7", "tag": "7d"}, {"id": "r24h-ns4", "u": "ns4", "tag": "24h"}, {"id": "r24h-pt9", "u": "pt9", "tag": "24h"}]}, {"date": "2027-01-15", "kind": "study", "sat": false, "items": [{"id": "pc7", "d": "pc", "t": "MP, Advocacia Pública, Defensoria e forma dos atos (arts. 176 a 199)", "ty": "Teoria + questões", "m": 50}, {"id": "mt6", "d": "mt", "t": "Sistemas de medidas e noções de geometria (Pitágoras)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ad1", "u": "ad1", "tag": "30d"}, {"id": "r30d-pt3", "u": "pt3", "tag": "30d"}, {"id": "r7d-ad2", "u": "ad2", "tag": "7d"}, {"id": "r7d-in3", "u": "in3", "tag": "7d"}, {"id": "r24h-pp5", "u": "pp5", "tag": "24h"}, {"id": "r24h-ci4", "u": "ci4", "tag": "24h"}]}, {"date": "2027-01-16", "kind": "study", "sat": true, "items": [{"id": "S1a", "d": "sm", "t": "Simulado 1 – parte 1: Bloco II, 40 questões de Específicos", "ty": "Simulado", "m": 90}]}, {"date": "2027-01-17", "kind": "off", "items": []}, {"date": "2027-01-18", "kind": "study", "sat": false, "items": [{"id": "S1b", "d": "sm", "t": "Simulado 1 – parte 2: Português (15) + Conhecimentos Gerais (15)", "ty": "Simulado", "m": 75}, {"id": "S1c", "d": "rv", "t": "Correção do Simulado 1 e caderno de erros", "ty": "Revisão", "m": 45}]}, {"date": "2027-01-19", "kind": "study", "sat": false, "items": [{"id": "co3", "d": "co", "t": "Direitos sociais, nacionalidade e políticos (arts. 6º a 16) e art. 18", "ty": "Teoria + questões", "m": 50}, {"id": "pt10", "d": "pt", "t": "Concordância nominal", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pp2", "u": "pp2", "tag": "30d"}, {"id": "r30d-mt2", "u": "mt2", "tag": "30d"}, {"id": "r30d-pe2", "u": "pe2", "tag": "30d"}, {"id": "r30d-pt4", "u": "pt4", "tag": "30d"}, {"id": "r7d-pe4", "u": "pe4", "tag": "7d"}, {"id": "r7d-pt8", "u": "pt8", "tag": "7d"}]}, {"date": "2027-01-20", "kind": "study", "sat": false, "items": [{"id": "pp6", "d": "pp", "t": "Prisão e flagrante (arts. 283 a 303)", "ty": "Teoria + questões", "m": 50}, {"id": "in4", "d": "in", "t": "Excel: células, fórmulas, tabelas e gráficos", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ns2", "u": "ns2", "tag": "30d"}, {"id": "r30d-pc3", "u": "pc3", "tag": "30d"}, {"id": "r7d-pc6", "u": "pc6", "tag": "7d"}, {"id": "r7d-mt5", "u": "mt5", "tag": "7d"}, {"id": "r7d-ns4", "u": "ns4", "tag": "7d"}, {"id": "r7d-pt9", "u": "pt9", "tag": "7d"}]}, {"date": "2027-01-21", "kind": "study", "sat": false, "items": [{"id": "pe5", "d": "pe", "t": "Crimes contra a fé pública (arts. 293 a 305)", "ty": "Teoria + questões", "m": 50}, {"id": "at3", "d": "at", "t": "Atualidades: política e economia (desde o 1º semestre de 2026)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ci2", "u": "ci2", "tag": "30d"}, {"id": "r30d-mt3", "u": "mt3", "tag": "30d"}, {"id": "r7d-pp5", "u": "pp5", "tag": "7d"}, {"id": "r7d-ci4", "u": "ci4", "tag": "7d"}, {"id": "r24h-pc7", "u": "pc7", "tag": "24h"}, {"id": "r24h-mt6", "u": "mt6", "tag": "24h"}]}, {"date": "2027-01-22", "kind": "study", "sat": false, "items": [{"id": "ns5", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 1.061 a 1.091-A)", "ty": "Teoria + questões", "m": 50}, {"id": "pt11", "d": "pt", "t": "Regência verbal", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pp3", "u": "pp3", "tag": "30d"}, {"id": "r30d-pt5", "u": "pt5", "tag": "30d"}, {"id": "r7d-pc7", "u": "pc7", "tag": "7d"}, {"id": "r7d-mt6", "u": "mt6", "tag": "7d"}, {"id": "r24h-co3", "u": "co3", "tag": "24h"}, {"id": "r24h-pt10", "u": "pt10", "tag": "24h"}]}, {"date": "2027-01-23", "kind": "study", "sat": true, "items": [{"id": "q2027-01-23", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 40}, {"id": "dc2027-01-23", "d": "dc", "t": "Discursiva: escrever 1 resposta (tema de Específicos da semana)", "ty": "Discursiva", "m": 30}], "rev": [{"id": "r24h-pp6", "u": "pp6", "tag": "24h"}, {"id": "r24h-in4", "u": "in4", "tag": "24h"}, {"id": "r24h-pe5", "u": "pe5", "tag": "24h"}, {"id": "r24h-at3", "u": "at3", "tag": "24h"}, {"id": "r24h-ns5", "u": "ns5", "tag": "24h"}, {"id": "r24h-pt11", "u": "pt11", "tag": "24h"}]}, {"date": "2027-01-24", "kind": "off", "items": []}, {"date": "2027-01-25", "kind": "study", "sat": false, "items": [{"id": "pc8", "d": "pc", "t": "Pronunciamentos, tempo, lugar e prazos dos atos (arts. 203 a 235)", "ty": "Teoria + questões", "m": 50}, {"id": "mt7", "d": "mt", "t": "Resolução de situações-problema", "ty": "Teoria + questões", "m": 50}]}, {"date": "2027-01-26", "kind": "study", "sat": false, "items": [{"id": "ci5", "d": "ci", "t": "Representação (arts. 115 a 120) e defeitos do negócio jurídico (arts. 138 a 159)", "ty": "Teoria + questões", "m": 50}, {"id": "pp7", "d": "pp", "t": "Citação (arts. 351 a 363) e intimações (arts. 370 a 372)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-co3", "u": "co3", "tag": "7d"}, {"id": "r7d-pt10", "u": "pt10", "tag": "7d"}, {"id": "r24h-pc8", "u": "pc8", "tag": "24h"}, {"id": "r24h-mt7", "u": "mt7", "tag": "24h"}]}, {"date": "2027-01-27", "kind": "study", "sat": false, "items": [{"id": "pc9", "d": "pc", "t": "Citação (arts. 236 a 259)", "ty": "Teoria + questões", "m": 50}, {"id": "pt12", "d": "pt", "t": "Regência nominal", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc4", "u": "pc4", "tag": "30d"}, {"id": "r30d-in2", "u": "in2", "tag": "30d"}, {"id": "r7d-pp6", "u": "pp6", "tag": "7d"}, {"id": "r7d-in4", "u": "in4", "tag": "7d"}, {"id": "r24h-ci5", "u": "ci5", "tag": "24h"}, {"id": "r24h-pp7", "u": "pp7", "tag": "24h"}]}, {"date": "2027-01-28", "kind": "study", "sat": false, "items": [{"id": "pe6", "d": "pe", "t": "Falsa identidade (arts. 307 e 308) e fraude em certames (art. 311-A)", "ty": "Teoria + questões", "m": 50}, {"id": "mt8", "d": "mt", "t": "Raciocínio lógico: estruturas lógicas e relações arbitrárias", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pe3", "u": "pe3", "tag": "30d"}, {"id": "r30d-pt6", "u": "pt6", "tag": "30d"}, {"id": "r7d-pe5", "u": "pe5", "tag": "7d"}, {"id": "r7d-at3", "u": "at3", "tag": "7d"}, {"id": "r24h-pc9", "u": "pc9", "tag": "24h"}, {"id": "r24h-pt12", "u": "pt12", "tag": "24h"}]}, {"date": "2027-01-29", "kind": "study", "sat": false, "items": [{"id": "ns6", "d": "ns", "t": "Normas da Corregedoria: Cap. X (1.137 a 1.139) e Cap. XI (1.245, 1.247)", "ty": "Teoria + questões", "m": 50}, {"id": "pt13", "d": "pt", "t": "Crase", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ns3", "u": "ns3", "tag": "30d"}, {"id": "r30d-mt4", "u": "mt4", "tag": "30d"}, {"id": "r7d-ns5", "u": "ns5", "tag": "7d"}, {"id": "r7d-pt11", "u": "pt11", "tag": "7d"}, {"id": "r24h-pe6", "u": "pe6", "tag": "24h"}, {"id": "r24h-mt8", "u": "mt8", "tag": "24h"}]}, {"date": "2027-01-30", "kind": "study", "sat": true, "items": [{"id": "q2027-01-30", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 40}, {"id": "dc2027-01-30", "d": "dc", "t": "Discursiva: escrever 1 resposta (tema de Específicos da semana)", "ty": "Discursiva", "m": 30}], "rev": [{"id": "r24h-ns6", "u": "ns6", "tag": "24h"}, {"id": "r24h-pt13", "u": "pt13", "tag": "24h"}]}, {"date": "2027-01-31", "kind": "off", "items": []}, {"date": "2027-02-01", "kind": "study", "sat": false, "items": [{"id": "ad3", "d": "ad", "t": "Improbidade: Lei 8.429/92, arts. 9º e 13", "ty": "Teoria + questões", "m": 50}, {"id": "in5", "d": "in", "t": "Teams, Microsoft 365 e OneDrive", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc8", "u": "pc8", "tag": "7d"}, {"id": "r7d-mt7", "u": "mt7", "tag": "7d"}]}, {"date": "2027-02-02", "kind": "study", "sat": false, "items": [{"id": "pc10", "d": "pc", "t": "Intimações (arts. 269 a 275), prova testemunhal (447 a 449, 453 e 454) e coisa julgada (502)", "ty": "Teoria + questões", "m": 50}, {"id": "pt14", "d": "pt", "t": "Colocação pronominal", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ci5", "u": "ci5", "tag": "7d"}, {"id": "r7d-pp7", "u": "pp7", "tag": "7d"}, {"id": "r24h-ad3", "u": "ad3", "tag": "24h"}, {"id": "r24h-in5", "u": "in5", "tag": "24h"}]}, {"date": "2027-02-03", "kind": "study", "sat": false, "items": [{"id": "pp8", "d": "pp", "t": "Resposta à acusação (396 e 396-A) e júri (arts. 406, 436 a 446)", "ty": "Teoria + questões", "m": 50}, {"id": "ci6", "d": "ci", "t": "Invalidade, prescrição e decadência (arts. 166 a 201) e prova (arts. 212 a 215)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc9", "u": "pc9", "tag": "7d"}, {"id": "r7d-pt12", "u": "pt12", "tag": "7d"}, {"id": "r24h-pc10", "u": "pc10", "tag": "24h"}, {"id": "r24h-pt14", "u": "pt14", "tag": "24h"}]}, {"date": "2027-02-04", "kind": "study", "sat": false, "items": [{"id": "co4", "d": "co", "t": "Administração pública (arts. 37 a 41)", "ty": "Teoria + questões", "m": 50}, {"id": "at4", "d": "at", "t": "Atualidades: sociedade, cultura e cenário internacional", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-co2", "u": "co2", "tag": "30d"}, {"id": "r30d-at2", "u": "at2", "tag": "30d"}, {"id": "r7d-pe6", "u": "pe6", "tag": "7d"}, {"id": "r7d-mt8", "u": "mt8", "tag": "7d"}, {"id": "r24h-pp8", "u": "pp8", "tag": "24h"}, {"id": "r24h-ci6", "u": "ci6", "tag": "24h"}]}, {"date": "2027-02-05", "kind": "study", "sat": false, "items": [{"id": "pe7", "d": "pe", "t": "Crimes de funcionário contra a administração (arts. 312 a 317)", "ty": "Teoria + questões", "m": 50}, {"id": "mt9", "d": "mt", "t": "Raciocínio lógico: lógica de argumentação", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ci3", "u": "ci3", "tag": "30d"}, {"id": "r30d-pc5", "u": "pc5", "tag": "30d"}, {"id": "r7d-ns6", "u": "ns6", "tag": "7d"}, {"id": "r7d-pt13", "u": "pt13", "tag": "7d"}, {"id": "r24h-co4", "u": "co4", "tag": "24h"}, {"id": "r24h-at4", "u": "at4", "tag": "24h"}]}, {"date": "2027-02-06", "kind": "study", "sat": true, "items": [{"id": "S2a", "d": "sm", "t": "Simulado 2 – parte 1: Bloco II, 40 questões de Específicos", "ty": "Simulado", "m": 90}]}, {"date": "2027-02-07", "kind": "off", "items": []}, {"date": "2027-02-08", "kind": "study", "sat": false, "items": [{"id": "S2b", "d": "sm", "t": "Simulado 2 – parte 2: Português (15) + Conhecimentos Gerais (15)", "ty": "Simulado", "m": 75}, {"id": "S2c", "d": "rv", "t": "Correção do Simulado 2 e caderno de erros", "ty": "Revisão", "m": 45}]}, {"date": "2027-02-09", "kind": "study", "sat": false, "items": [{"id": "ns7", "d": "ns", "t": "Execução fiscal: Lei 6.830/80 (arts. 1º, 2º, 7º, 8º, 11, 37)", "ty": "Teoria + questões", "m": 50}, {"id": "pt15", "d": "pt", "t": "Pontuação: vírgula", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pp4", "u": "pp4", "tag": "30d"}, {"id": "r30d-pt7", "u": "pt7", "tag": "30d"}, {"id": "r30d-ad2", "u": "ad2", "tag": "30d"}, {"id": "r30d-in3", "u": "in3", "tag": "30d"}, {"id": "r7d-ad3", "u": "ad3", "tag": "7d"}, {"id": "r7d-in5", "u": "in5", "tag": "7d"}]}, {"date": "2027-02-10", "kind": "study", "sat": false, "items": [{"id": "pc11", "d": "pc", "t": "Cumprimento de sentença e procedimentos especiais (arts. 528, 535, 536, 538, 554, 560 a 563, 626, 695, 751)", "ty": "Teoria + questões", "m": 50}, {"id": "pt16", "d": "pt", "t": "Pontuação: demais sinais", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pe4", "u": "pe4", "tag": "30d"}, {"id": "r30d-pt8", "u": "pt8", "tag": "30d"}, {"id": "r7d-pc10", "u": "pc10", "tag": "7d"}, {"id": "r7d-pt14", "u": "pt14", "tag": "7d"}, {"id": "r7d-pp8", "u": "pp8", "tag": "7d"}, {"id": "r7d-ci6", "u": "ci6", "tag": "7d"}]}, {"date": "2027-02-11", "kind": "study", "sat": false, "items": [{"id": "pp9", "d": "pp", "t": "Arts. 485 a 487 e crimes de responsabilidade de funcionário (arts. 513 a 518)", "ty": "Teoria + questões", "m": 50}, {"id": "in6", "d": "in", "t": "Correio eletrônico e internet (URL, links, busca, impressão)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc6", "u": "pc6", "tag": "30d"}, {"id": "r30d-mt5", "u": "mt5", "tag": "30d"}, {"id": "r7d-co4", "u": "co4", "tag": "7d"}, {"id": "r7d-at4", "u": "at4", "tag": "7d"}, {"id": "r24h-pe7", "u": "pe7", "tag": "24h"}, {"id": "r24h-mt9", "u": "mt9", "tag": "24h"}]}, {"date": "2027-02-12", "kind": "study", "sat": false, "items": [{"id": "ci7", "d": "ci", "t": "Mandato (arts. 653 a 666), prepostos (1.169 a 1.173) e posse (1.196 a 1.203)", "ty": "Teoria + questões", "m": 50}, {"id": "mt10", "d": "mt", "t": "Raciocínio lógico: diagramas lógicos", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ns4", "u": "ns4", "tag": "30d"}, {"id": "r30d-pt9", "u": "pt9", "tag": "30d"}, {"id": "r7d-pe7", "u": "pe7", "tag": "7d"}, {"id": "r7d-mt9", "u": "mt9", "tag": "7d"}, {"id": "r24h-ns7", "u": "ns7", "tag": "24h"}, {"id": "r24h-pt15", "u": "pt15", "tag": "24h"}]}, {"date": "2027-02-13", "kind": "study", "sat": true, "items": [{"id": "q2027-02-13", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 40}, {"id": "dc2027-02-13", "d": "dc", "t": "Discursiva: escrever 1 resposta (tema de Específicos da semana)", "ty": "Discursiva", "m": 30}], "rev": [{"id": "r30d-pp5", "u": "pp5", "tag": "30d"}, {"id": "r30d-ci4", "u": "ci4", "tag": "30d"}, {"id": "r24h-pc11", "u": "pc11", "tag": "24h"}, {"id": "r24h-pt16", "u": "pt16", "tag": "24h"}, {"id": "r24h-pp9", "u": "pp9", "tag": "24h"}, {"id": "r24h-in6", "u": "in6", "tag": "24h"}]}, {"date": "2027-02-14", "kind": "off", "items": []}, {"date": "2027-02-15", "kind": "study", "sat": false, "items": [{"id": "pc12", "d": "pc", "t": "Execução: arts. 782, 795, 806, 807 e 827 a 831 (citação e arresto)", "ty": "Teoria + questões", "m": 50}, {"id": "pe8", "d": "pe", "t": "Arts. 319 a 327 e crimes de particular contra a administração (arts. 328 a 333)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc7", "u": "pc7", "tag": "30d"}, {"id": "r30d-mt6", "u": "mt6", "tag": "30d"}, {"id": "r24h-ci7", "u": "ci7", "tag": "24h"}, {"id": "r24h-mt10", "u": "mt10", "tag": "24h"}]}, {"date": "2027-02-16", "kind": "study", "sat": false, "items": [{"id": "ns8", "d": "ns", "t": "Resolução CNJ 354/2020 (arts. 1º, 8º a 10)", "ty": "Teoria + questões", "m": 50}, {"id": "pt17", "d": "pt", "t": "Interpretação: bateria de questões Vunesp", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ns7", "u": "ns7", "tag": "7d"}, {"id": "r7d-pt15", "u": "pt15", "tag": "7d"}, {"id": "r24h-pc12", "u": "pc12", "tag": "24h"}, {"id": "r24h-pe8", "u": "pe8", "tag": "24h"}]}, {"date": "2027-02-17", "kind": "study", "sat": false, "items": [{"id": "pp10", "d": "pp", "t": "Nulidades (563 a 570), apelação (593) e habeas corpus (647 a 654)", "ty": "Teoria + questões", "m": 50}, {"id": "mt11", "d": "mt", "t": "Raciocínio lógico: sequências numéricas e figurais", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-pc11", "u": "pc11", "tag": "7d"}, {"id": "r7d-pt16", "u": "pt16", "tag": "7d"}, {"id": "r24h-ns8", "u": "ns8", "tag": "24h"}, {"id": "r24h-pt17", "u": "pt17", "tag": "24h"}]}, {"date": "2027-02-18", "kind": "study", "sat": false, "items": [{"id": "ad4", "d": "ad", "t": "Revisão e questões de Administrativo", "ty": "Teoria + questões", "m": 50}, {"id": "pt18", "d": "pt", "t": "Concordância e regência: bateria de questões", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-co3", "u": "co3", "tag": "30d"}, {"id": "r30d-pt10", "u": "pt10", "tag": "30d"}, {"id": "r7d-pp9", "u": "pp9", "tag": "7d"}, {"id": "r7d-in6", "u": "in6", "tag": "7d"}, {"id": "r24h-pp10", "u": "pp10", "tag": "24h"}, {"id": "r24h-mt11", "u": "mt11", "tag": "24h"}]}, {"date": "2027-02-19", "kind": "study", "sat": false, "items": [{"id": "pc13", "d": "pc", "t": "Penhora (arts. 832 a 846) e avaliação (arts. 870 a 875)", "ty": "Teoria + questões", "m": 50}, {"id": "at5", "d": "at", "t": "Atualidades: revisão das notícias recentes", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pp6", "u": "pp6", "tag": "30d"}, {"id": "r30d-in4", "u": "in4", "tag": "30d"}, {"id": "r7d-ci7", "u": "ci7", "tag": "7d"}, {"id": "r7d-mt10", "u": "mt10", "tag": "7d"}, {"id": "r24h-ad4", "u": "ad4", "tag": "24h"}, {"id": "r24h-pt18", "u": "pt18", "tag": "24h"}]}, {"date": "2027-02-20", "kind": "study", "sat": true, "items": [{"id": "q2027-02-20", "d": "qb", "t": "Questões Vunesp dos temas da semana", "ty": "Questões", "m": 40}, {"id": "dc2027-02-20", "d": "dc", "t": "Discursiva: escrever 1 resposta (tema de Específicos da semana)", "ty": "Discursiva", "m": 30}], "rev": [{"id": "r30d-pe5", "u": "pe5", "tag": "30d"}, {"id": "r30d-at3", "u": "at3", "tag": "30d"}, {"id": "r24h-pc13", "u": "pc13", "tag": "24h"}, {"id": "r24h-at5", "u": "at5", "tag": "24h"}]}, {"date": "2027-02-21", "kind": "off", "items": []}, {"date": "2027-02-22", "kind": "study", "sat": false, "items": [{"id": "co5", "d": "co", "t": "Poder Judiciário (arts. 92 a 99, 125), MP (127) e Defensoria (134)", "ty": "Teoria + questões", "m": 50}, {"id": "pt19", "d": "pt", "t": "Crase, colocação e pontuação: bateria de questões", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ns5", "u": "ns5", "tag": "30d"}, {"id": "r30d-pt11", "u": "pt11", "tag": "30d"}, {"id": "r7d-pc12", "u": "pc12", "tag": "7d"}, {"id": "r7d-pe8", "u": "pe8", "tag": "7d"}]}, {"date": "2027-02-23", "kind": "study", "sat": false, "items": [{"id": "ci8", "d": "ci", "t": "Penhor (arts. 1.431 a 1.472, itens do edital), tutela e curatela (1.728, 1.767, 1.775 a 1.778) e art. 1.997", "ty": "Teoria + questões", "m": 50}, {"id": "in7", "d": "in", "t": "Informática: bateria de questões Vunesp", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r7d-ns8", "u": "ns8", "tag": "7d"}, {"id": "r7d-pt17", "u": "pt17", "tag": "7d"}, {"id": "r24h-co5", "u": "co5", "tag": "24h"}, {"id": "r24h-pt19", "u": "pt19", "tag": "24h"}]}, {"date": "2027-02-24", "kind": "study", "sat": false, "items": [{"id": "pe9", "d": "pe", "t": "Arts. 336, 337, 339 a 347, 357 e 359", "ty": "Teoria + questões", "m": 50}, {"id": "ns9", "d": "ns", "t": "Lei 11.608/2003 (taxa judiciária)", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc8", "u": "pc8", "tag": "30d"}, {"id": "r30d-mt7", "u": "mt7", "tag": "30d"}, {"id": "r7d-pp10", "u": "pp10", "tag": "7d"}, {"id": "r7d-mt11", "u": "mt11", "tag": "7d"}, {"id": "r24h-ci8", "u": "ci8", "tag": "24h"}, {"id": "r24h-in7", "u": "in7", "tag": "24h"}]}, {"date": "2027-02-25", "kind": "study", "sat": false, "items": [{"id": "pc14", "d": "pc", "t": "Recursos (arts. 994, 1.001, 1.003, 1.009, 1.010, 1.015, 1.022) e Lei 9.099 (arts. 8º, 9º, 18, 19)", "ty": "Teoria + questões", "m": 50}, {"id": "mt12", "d": "mt", "t": "Matemática e RL: bateria Vunesp", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-ci5", "u": "ci5", "tag": "30d"}, {"id": "r30d-pp7", "u": "pp7", "tag": "30d"}, {"id": "r7d-ad4", "u": "ad4", "tag": "7d"}, {"id": "r7d-pt18", "u": "pt18", "tag": "7d"}, {"id": "r24h-pe9", "u": "pe9", "tag": "24h"}, {"id": "r24h-ns9", "u": "ns9", "tag": "24h"}]}, {"date": "2027-02-26", "kind": "study", "sat": false, "items": [{"id": "pp11", "d": "pp", "t": "Arts. 762, 763, 792, 798, 798-A e Lei 9.099 (arts. 1º, 2º, 60 a 62, 66 a 68)", "ty": "Teoria + questões", "m": 50}, {"id": "pt20", "d": "pt", "t": "Interpretação e coesão: bateria final", "ty": "Teoria + questões", "m": 50}], "rev": [{"id": "r30d-pc9", "u": "pc9", "tag": "30d"}, {"id": "r30d-pt12", "u": "pt12", "tag": "30d"}, {"id": "r7d-pc13", "u": "pc13", "tag": "7d"}, {"id": "r7d-at5", "u": "at5", "tag": "7d"}, {"id": "r24h-pc14", "u": "pc14", "tag": "24h"}, {"id": "r24h-mt12", "u": "mt12", "tag": "24h"}]}, {"date": "2027-02-27", "kind": "study", "sat": true, "items": [{"id": "S3a", "d": "sm", "t": "Simulado 3 – parte 1: Bloco II, 40 questões de Específicos", "ty": "Simulado", "m": 90}]}, {"date": "2027-02-28", "kind": "off", "items": []}, {"date": "2027-03-01", "kind": "study", "sat": false, "items": [{"id": "S3b", "d": "sm", "t": "Simulado 3 – parte 2: Português (15) + Conhecimentos Gerais (15)", "ty": "Simulado", "m": 75}, {"id": "S3c", "d": "rv", "t": "Correção do Simulado 3 e caderno de erros", "ty": "Revisão", "m": 45}]}, {"date": "2027-03-02", "kind": "study", "sat": false, "items": [{"id": "f2027-03-020", "d": "pc", "t": "Revisão geral: citação, intimação, penhora e auxiliares (CPC)", "ty": "Revisão", "m": 55}, {"id": "f2027-03-021", "d": "pc", "t": "Questões Vunesp de Processo Civil", "ty": "Questões", "m": 55}]}, {"date": "2027-03-03", "kind": "study", "sat": false, "items": [{"id": "f2027-03-030", "d": "pp", "t": "Revisão geral: prisão, citação, busca e apreensão (CPP)", "ty": "Revisão", "m": 55}, {"id": "f2027-03-031", "d": "pe", "t": "Revisão geral: crimes contra a administração e a fé pública", "ty": "Revisão", "m": 55}]}, {"date": "2027-03-04", "kind": "study", "sat": false, "items": [{"id": "f2027-03-040", "d": "ns", "t": "Revisão geral: Normas da Corregedoria (Cap. VII inteiro)", "ty": "Revisão", "m": 55}, {"id": "f2027-03-041", "d": "ns", "t": "Revisão: LEF, Res. CNJ 354 e Lei 11.608 + questões", "ty": "Questões", "m": 55}]}, {"date": "2027-03-05", "kind": "study", "sat": false, "items": [{"id": "f2027-03-050", "d": "pt", "t": "Revisão geral de Português + bateria de interpretação", "ty": "Revisão", "m": 55}, {"id": "f2027-03-051", "d": "ci", "t": "Revisão geral de Direito Civil + questões", "ty": "Questões", "m": 55}]}, {"date": "2027-03-06", "kind": "study", "sat": true, "items": [{"id": "S4a", "d": "sm", "t": "Simulado 4 – parte 1: Bloco II, 40 questões de Específicos", "ty": "Simulado", "m": 90}]}, {"date": "2027-03-07", "kind": "off", "items": []}, {"date": "2027-03-08", "kind": "study", "sat": false, "items": [{"id": "S4b", "d": "sm", "t": "Simulado 4 – parte 2: Português (15) + Conhecimentos Gerais (15)", "ty": "Simulado", "m": 75}, {"id": "S4c", "d": "rv", "t": "Correção do Simulado 4 e caderno de erros", "ty": "Revisão", "m": 45}]}, {"date": "2027-03-09", "kind": "study", "sat": false, "items": [{"id": "f2027-03-090", "d": "co", "t": "Revisão geral: Constitucional + questões", "ty": "Questões", "m": 55}, {"id": "f2027-03-091", "d": "ad", "t": "Revisão geral: Administrativo + caderno de erros", "ty": "Revisão", "m": 55}]}, {"date": "2027-03-10", "kind": "study", "sat": false, "items": [{"id": "f2027-03-100", "d": "mt", "t": "Revisão: Matemática e RL (bateria mista)", "ty": "Revisão", "m": 55}, {"id": "f2027-03-101", "d": "in", "t": "Revisão: Informática + EPD (questões)", "ty": "Questões", "m": 55}]}, {"date": "2027-03-11", "kind": "study", "sat": false, "items": [{"id": "f2027-03-110", "d": "dc", "t": "Discursiva: 2 respostas cronometradas (35 min cada)", "ty": "Discursiva", "m": 55}, {"id": "f2027-03-111", "d": "at", "t": "Atualidades: leitura final de resumos", "ty": "Revisão", "m": 55}]}, {"date": "2027-03-12", "kind": "study", "sat": false, "items": [{"id": "f2027-03-120", "d": "rv", "t": "Revisão leve: resumos e caderno de erros de Específicos", "ty": "Revisão", "m": 55}, {"id": "f2027-03-121", "d": "rv", "t": "Revisão leve: regras de Português mais erradas", "ty": "Revisão", "m": 55}]}, {"date": "2027-03-13", "kind": "study", "sat": true, "items": [{"id": "f2027-03-13a", "d": "rv", "t": "Revisão leve (1h): mapas mentais, sem conteúdo novo", "ty": "Revisão", "m": 60}, {"id": "f2027-03-13b", "d": "rv", "t": "Separar documento, canetas e conferir o local da prova", "ty": "Revisão", "m": 30}]}, {"date": "2027-03-14", "kind": "prova", "items": []}], "units": [{"id": "pc1", "d": "pc", "t": "Normas fundamentais e aplicação (arts. 1º a 11, 13 a 15)", "date": "2026-12-08", "rev": {"24h": "2026-12-09", "7d": "2026-12-15", "30d": "2027-01-07"}}, {"id": "pt1", "d": "pt", "t": "Interpretação: compreensão, informações literais e inferências", "date": "2026-12-08", "rev": {"24h": "2026-12-09", "7d": "2026-12-15", "30d": "2027-01-07"}}, {"id": "pp1", "d": "pp", "t": "Ação penal (arts. 24 a 42)", "date": "2026-12-09", "rev": {"24h": "2026-12-10", "7d": "2026-12-16", "30d": "2027-01-08"}}, {"id": "mt1", "d": "mt", "t": "Operações com números reais, MMC e MDC", "date": "2026-12-09", "rev": {"24h": "2026-12-10", "7d": "2026-12-16", "30d": "2027-01-08"}}, {"id": "pe1", "d": "pe", "t": "Aplicação da lei penal (arts. 1º a 12)", "date": "2026-12-10", "rev": {"24h": "2026-12-11", "7d": "2026-12-17", "30d": "2027-01-09"}}, {"id": "ns1", "d": "ns", "t": "Normas da Corregedoria: Tomo I, Cap. I (arts. 1º a 4º) e Cap. III (arts. 33, 47, 49, 105 a 110)", "date": "2026-12-10", "rev": {"24h": "2026-12-11", "7d": "2026-12-17", "30d": "2027-01-09"}}, {"id": "ci1", "d": "ci", "t": "LINDB (Decreto-Lei 4.657/1942)", "date": "2026-12-11", "rev": {"24h": "2026-12-12", "7d": "2026-12-18", "30d": "2027-01-11"}}, {"id": "pt2", "d": "pt", "t": "Ponto de vista do autor; textos verbais, não verbais, literários e não literários", "date": "2026-12-11", "rev": {"24h": "2026-12-12", "7d": "2026-12-18", "30d": "2027-01-11"}}, {"id": "co1", "d": "co", "t": "Princípios fundamentais (arts. 1º a 4º) e art. 5º, parte 1", "date": "2026-12-14", "rev": {"24h": "2026-12-15", "7d": "2026-12-21", "30d": "2027-01-13"}}, {"id": "in1", "d": "in", "t": "Windows 10+: pastas, arquivos, atalhos, área de transferência", "date": "2026-12-14", "rev": {"24h": "2026-12-15", "7d": "2026-12-21", "30d": "2027-01-13"}}, {"id": "pc2", "d": "pc", "t": "Jurisdição e competência (arts. 16 a 18, 21 a 27, 36, 42 a 53)", "date": "2026-12-15", "rev": {"24h": "2026-12-16", "7d": "2026-12-22", "30d": "2027-01-14"}}, {"id": "at1", "d": "at", "t": "Estatuto da Pessoa com Deficiência (Lei 13.146/15): arts. 1º a 13", "date": "2026-12-15", "rev": {"24h": "2026-12-16", "7d": "2026-12-22", "30d": "2027-01-14"}}, {"id": "ad1", "d": "ad", "t": "Lei 10.261/68: arts. 1º, 3º, 4º, 11, 13, 14, 46, 47, 57, 78", "date": "2026-12-16", "rev": {"24h": "2026-12-17", "7d": "2026-12-23", "30d": "2027-01-15"}}, {"id": "pt3", "d": "pt", "t": "Estruturação do texto: relações entre ideias e coesão", "date": "2026-12-16", "rev": {"24h": "2026-12-17", "7d": "2026-12-23", "30d": "2027-01-15"}}, {"id": "pp2", "d": "pp", "t": "Competência (arts. 61 a 74) e art. 112", "date": "2026-12-17", "rev": {"24h": "2026-12-18", "7d": "2026-12-26", "30d": "2027-01-19"}}, {"id": "mt2", "d": "mt", "t": "Razão, proporção e regra de três simples e composta", "date": "2026-12-17", "rev": {"24h": "2026-12-18", "7d": "2026-12-26", "30d": "2027-01-19"}}, {"id": "pe2", "d": "pe", "t": "Ação penal (arts. 100 a 106) e extinção da punibilidade (arts. 107 a 120)", "date": "2026-12-18", "rev": {"24h": "2026-12-19", "7d": "2026-12-26", "30d": "2027-01-19"}}, {"id": "pt4", "d": "pt", "t": "Significação contextual, sinônimos, antônimos, sentido próprio e figurado", "date": "2026-12-18", "rev": {"24h": "2026-12-19", "7d": "2026-12-26", "30d": "2027-01-19"}}, {"id": "ns2", "d": "ns", "t": "Normas da Corregedoria: Cap. IV (arts. 196 XX, 282 §1º, 310, 315, 410, 436, 436-A, 439, 440, 440-A)", "date": "2026-12-21", "rev": {"24h": "2026-12-22", "7d": "2026-12-28", "30d": "2027-01-20"}}, {"id": "pc3", "d": "pc", "t": "Competência (arts. 64 a 66) e capacidade processual (arts. 70 a 76)", "date": "2026-12-21", "rev": {"24h": "2026-12-22", "7d": "2026-12-28", "30d": "2027-01-20"}}, {"id": "ci2", "d": "ci", "t": "Pessoas naturais (arts. 1º a 25)", "date": "2026-12-22", "rev": {"24h": "2026-12-23", "7d": "2026-12-29", "30d": "2027-01-21"}}, {"id": "mt3", "d": "mt", "t": "Porcentagem e juros simples", "date": "2026-12-22", "rev": {"24h": "2026-12-23", "7d": "2026-12-29", "30d": "2027-01-21"}}, {"id": "pp3", "d": "pp", "t": "Medidas assecuratórias (arts. 125 a 131), prova (156) e interrogatório (185)", "date": "2026-12-23", "rev": {"24h": "2026-12-26", "7d": "2026-12-30", "30d": "2027-01-22"}}, {"id": "pt5", "d": "pt", "t": "Classes de palavras: substantivo, adjetivo, artigo, numeral", "date": "2026-12-23", "rev": {"24h": "2026-12-26", "7d": "2026-12-30", "30d": "2027-01-22"}}, {"id": "pc4", "d": "pc", "t": "Deveres das partes, despesas e honorários (arts. 77 a 85) e gratuidade (arts. 98 a 102)", "date": "2026-12-28", "rev": {"24h": "2026-12-29", "7d": "2027-01-05", "30d": "2027-01-27"}}, {"id": "in2", "d": "in", "t": "Word: edição, formatação, parágrafos, fontes, colunas, marcadores", "date": "2026-12-28", "rev": {"24h": "2026-12-29", "7d": "2027-01-05", "30d": "2027-01-27"}}, {"id": "pe3", "d": "pe", "t": "Homicídio (art. 121) e lesão corporal (art. 129)", "date": "2026-12-29", "rev": {"24h": "2026-12-30", "7d": "2027-01-05", "30d": "2027-01-28"}}, {"id": "pt6", "d": "pt", "t": "Classes de palavras: pronome", "date": "2026-12-29", "rev": {"24h": "2026-12-30", "7d": "2027-01-05", "30d": "2027-01-28"}}, {"id": "ns3", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 994 a 1.030)", "date": "2026-12-30", "rev": {"24h": "2027-01-05", "7d": "2027-01-06", "30d": "2027-01-29"}}, {"id": "mt4", "d": "mt", "t": "Médias simples e ponderada; tabelas e gráficos", "date": "2026-12-30", "rev": {"24h": "2027-01-05", "7d": "2027-01-06", "30d": "2027-01-29"}}, {"id": "co2", "d": "co", "t": "Art. 5º, parte 2: garantias e remédios constitucionais", "date": "2027-01-05", "rev": {"24h": "2027-01-06", "7d": "2027-01-12", "30d": "2027-02-04"}}, {"id": "at2", "d": "at", "t": "Estatuto da Pessoa com Deficiência: arts. 34 a 38 e 79 a 87", "date": "2027-01-05", "rev": {"24h": "2027-01-06", "7d": "2027-01-12", "30d": "2027-02-04"}}, {"id": "ci3", "d": "ci", "t": "Pessoas jurídicas (arts. 40 a 45, 49, 50, 53, 62) e domicílio (arts. 70 a 78)", "date": "2027-01-06", "rev": {"24h": "2027-01-07", "7d": "2027-01-13", "30d": "2027-02-05"}}, {"id": "pc5", "d": "pc", "t": "Sucessão das partes (arts. 110 e 111) e intervenção de terceiros (arts. 125 a 135)", "date": "2027-01-06", "rev": {"24h": "2027-01-07", "7d": "2027-01-13", "30d": "2027-02-05"}}, {"id": "pp4", "d": "pp", "t": "Testemunhas (arts. 202 a 204, 218 a 225)", "date": "2027-01-07", "rev": {"24h": "2027-01-08", "7d": "2027-01-14", "30d": "2027-02-09"}}, {"id": "pt7", "d": "pt", "t": "Classes de palavras: verbo", "date": "2027-01-07", "rev": {"24h": "2027-01-08", "7d": "2027-01-14", "30d": "2027-02-09"}}, {"id": "ad2", "d": "ad", "t": "Lei 10.261/68: arts. 110, 120, 127, 176, 241 a 243, 251", "date": "2027-01-08", "rev": {"24h": "2027-01-09", "7d": "2027-01-15", "30d": "2027-02-09"}}, {"id": "in3", "d": "in", "t": "Word: tabelas, quebras, numeração, legendas, índices, objetos, campos", "date": "2027-01-08", "rev": {"24h": "2027-01-09", "7d": "2027-01-15", "30d": "2027-02-09"}}, {"id": "pe4", "d": "pe", "t": "Violação de domicílio (art. 150) e de segredo profissional (art. 154)", "date": "2027-01-11", "rev": {"24h": "2027-01-12", "7d": "2027-01-19", "30d": "2027-02-10"}}, {"id": "pt8", "d": "pt", "t": "Classes de palavras: advérbio, preposição, conjunção", "date": "2027-01-11", "rev": {"24h": "2027-01-12", "7d": "2027-01-19", "30d": "2027-02-10"}}, {"id": "pc6", "d": "pc", "t": "Juiz (arts. 139 a 143), oficial de justiça e depositário (arts. 149 a 155, 159 a 161)", "date": "2027-01-12", "rev": {"24h": "2027-01-13", "7d": "2027-01-20", "30d": "2027-02-11"}}, {"id": "mt5", "d": "mt", "t": "Equações do 1º e 2º graus e sistemas do 1º grau", "date": "2027-01-12", "rev": {"24h": "2027-01-13", "7d": "2027-01-20", "30d": "2027-02-11"}}, {"id": "ns4", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 1.031 a 1.060)", "date": "2027-01-13", "rev": {"24h": "2027-01-14", "7d": "2027-01-20", "30d": "2027-02-12"}}, {"id": "pt9", "d": "pt", "t": "Concordância verbal", "date": "2027-01-13", "rev": {"24h": "2027-01-14", "7d": "2027-01-20", "30d": "2027-02-12"}}, {"id": "pp5", "d": "pp", "t": "Busca e apreensão (arts. 240 a 250) e art. 274", "date": "2027-01-14", "rev": {"24h": "2027-01-15", "7d": "2027-01-21", "30d": "2027-02-13"}}, {"id": "ci4", "d": "ci", "t": "Bens (arts. 79 a 103)", "date": "2027-01-14", "rev": {"24h": "2027-01-15", "7d": "2027-01-21", "30d": "2027-02-13"}}, {"id": "pc7", "d": "pc", "t": "MP, Advocacia Pública, Defensoria e forma dos atos (arts. 176 a 199)", "date": "2027-01-15", "rev": {"24h": "2027-01-21", "7d": "2027-01-22", "30d": "2027-02-15"}}, {"id": "mt6", "d": "mt", "t": "Sistemas de medidas e noções de geometria (Pitágoras)", "date": "2027-01-15", "rev": {"24h": "2027-01-21", "7d": "2027-01-22", "30d": "2027-02-15"}}, {"id": "co3", "d": "co", "t": "Direitos sociais, nacionalidade e políticos (arts. 6º a 16) e art. 18", "date": "2027-01-19", "rev": {"24h": "2027-01-22", "7d": "2027-01-26", "30d": "2027-02-18"}}, {"id": "pt10", "d": "pt", "t": "Concordância nominal", "date": "2027-01-19", "rev": {"24h": "2027-01-22", "7d": "2027-01-26", "30d": "2027-02-18"}}, {"id": "pp6", "d": "pp", "t": "Prisão e flagrante (arts. 283 a 303)", "date": "2027-01-20", "rev": {"24h": "2027-01-23", "7d": "2027-01-27", "30d": "2027-02-19"}}, {"id": "in4", "d": "in", "t": "Excel: células, fórmulas, tabelas e gráficos", "date": "2027-01-20", "rev": {"24h": "2027-01-23", "7d": "2027-01-27", "30d": "2027-02-19"}}, {"id": "pe5", "d": "pe", "t": "Crimes contra a fé pública (arts. 293 a 305)", "date": "2027-01-21", "rev": {"24h": "2027-01-23", "7d": "2027-01-28", "30d": "2027-02-20"}}, {"id": "at3", "d": "at", "t": "Atualidades: política e economia (desde o 1º semestre de 2026)", "date": "2027-01-21", "rev": {"24h": "2027-01-23", "7d": "2027-01-28", "30d": "2027-02-20"}}, {"id": "ns5", "d": "ns", "t": "Normas da Corregedoria: Cap. VII (arts. 1.061 a 1.091-A)", "date": "2027-01-22", "rev": {"24h": "2027-01-23", "7d": "2027-01-29", "30d": "2027-02-22"}}, {"id": "pt11", "d": "pt", "t": "Regência verbal", "date": "2027-01-22", "rev": {"24h": "2027-01-23", "7d": "2027-01-29", "30d": "2027-02-22"}}, {"id": "pc8", "d": "pc", "t": "Pronunciamentos, tempo, lugar e prazos dos atos (arts. 203 a 235)", "date": "2027-01-25", "rev": {"24h": "2027-01-26", "7d": "2027-02-01", "30d": "2027-02-24"}}, {"id": "mt7", "d": "mt", "t": "Resolução de situações-problema", "date": "2027-01-25", "rev": {"24h": "2027-01-26", "7d": "2027-02-01", "30d": "2027-02-24"}}, {"id": "ci5", "d": "ci", "t": "Representação (arts. 115 a 120) e defeitos do negócio jurídico (arts. 138 a 159)", "date": "2027-01-26", "rev": {"24h": "2027-01-27", "7d": "2027-02-02", "30d": "2027-02-25"}}, {"id": "pp7", "d": "pp", "t": "Citação (arts. 351 a 363) e intimações (arts. 370 a 372)", "date": "2027-01-26", "rev": {"24h": "2027-01-27", "7d": "2027-02-02", "30d": "2027-02-25"}}, {"id": "pc9", "d": "pc", "t": "Citação (arts. 236 a 259)", "date": "2027-01-27", "rev": {"24h": "2027-01-28", "7d": "2027-02-03", "30d": "2027-02-26"}}, {"id": "pt12", "d": "pt", "t": "Regência nominal", "date": "2027-01-27", "rev": {"24h": "2027-01-28", "7d": "2027-02-03", "30d": "2027-02-26"}}, {"id": "pe6", "d": "pe", "t": "Falsa identidade (arts. 307 e 308) e fraude em certames (art. 311-A)", "date": "2027-01-28", "rev": {"24h": "2027-01-29", "7d": "2027-02-04"}}, {"id": "mt8", "d": "mt", "t": "Raciocínio lógico: estruturas lógicas e relações arbitrárias", "date": "2027-01-28", "rev": {"24h": "2027-01-29", "7d": "2027-02-04"}}, {"id": "ns6", "d": "ns", "t": "Normas da Corregedoria: Cap. X (1.137 a 1.139) e Cap. XI (1.245, 1.247)", "date": "2027-01-29", "rev": {"24h": "2027-01-30", "7d": "2027-02-05"}}, {"id": "pt13", "d": "pt", "t": "Crase", "date": "2027-01-29", "rev": {"24h": "2027-01-30", "7d": "2027-02-05"}}, {"id": "ad3", "d": "ad", "t": "Improbidade: Lei 8.429/92, arts. 9º e 13", "date": "2027-02-01", "rev": {"24h": "2027-02-02", "7d": "2027-02-09"}}, {"id": "in5", "d": "in", "t": "Teams, Microsoft 365 e OneDrive", "date": "2027-02-01", "rev": {"24h": "2027-02-02", "7d": "2027-02-09"}}, {"id": "pc10", "d": "pc", "t": "Intimações (arts. 269 a 275), prova testemunhal (447 a 449, 453 e 454) e coisa julgada (502)", "date": "2027-02-02", "rev": {"24h": "2027-02-03", "7d": "2027-02-10"}}, {"id": "pt14", "d": "pt", "t": "Colocação pronominal", "date": "2027-02-02", "rev": {"24h": "2027-02-03", "7d": "2027-02-10"}}, {"id": "pp8", "d": "pp", "t": "Resposta à acusação (396 e 396-A) e júri (arts. 406, 436 a 446)", "date": "2027-02-03", "rev": {"24h": "2027-02-04", "7d": "2027-02-10"}}, {"id": "ci6", "d": "ci", "t": "Invalidade, prescrição e decadência (arts. 166 a 201) e prova (arts. 212 a 215)", "date": "2027-02-03", "rev": {"24h": "2027-02-04", "7d": "2027-02-10"}}, {"id": "co4", "d": "co", "t": "Administração pública (arts. 37 a 41)", "date": "2027-02-04", "rev": {"24h": "2027-02-05", "7d": "2027-02-11"}}, {"id": "at4", "d": "at", "t": "Atualidades: sociedade, cultura e cenário internacional", "date": "2027-02-04", "rev": {"24h": "2027-02-05", "7d": "2027-02-11"}}, {"id": "pe7", "d": "pe", "t": "Crimes de funcionário contra a administração (arts. 312 a 317)", "date": "2027-02-05", "rev": {"24h": "2027-02-11", "7d": "2027-02-12"}}, {"id": "mt9", "d": "mt", "t": "Raciocínio lógico: lógica de argumentação", "date": "2027-02-05", "rev": {"24h": "2027-02-11", "7d": "2027-02-12"}}, {"id": "ns7", "d": "ns", "t": "Execução fiscal: Lei 6.830/80 (arts. 1º, 2º, 7º, 8º, 11, 37)", "date": "2027-02-09", "rev": {"24h": "2027-02-12", "7d": "2027-02-16"}}, {"id": "pt15", "d": "pt", "t": "Pontuação: vírgula", "date": "2027-02-09", "rev": {"24h": "2027-02-12", "7d": "2027-02-16"}}, {"id": "pc11", "d": "pc", "t": "Cumprimento de sentença e procedimentos especiais (arts. 528, 535, 536, 538, 554, 560 a 563, 626, 695, 751)", "date": "2027-02-10", "rev": {"24h": "2027-02-13", "7d": "2027-02-17"}}, {"id": "pt16", "d": "pt", "t": "Pontuação: demais sinais", "date": "2027-02-10", "rev": {"24h": "2027-02-13", "7d": "2027-02-17"}}, {"id": "pp9", "d": "pp", "t": "Arts. 485 a 487 e crimes de responsabilidade de funcionário (arts. 513 a 518)", "date": "2027-02-11", "rev": {"24h": "2027-02-13", "7d": "2027-02-18"}}, {"id": "in6", "d": "in", "t": "Correio eletrônico e internet (URL, links, busca, impressão)", "date": "2027-02-11", "rev": {"24h": "2027-02-13", "7d": "2027-02-18"}}, {"id": "ci7", "d": "ci", "t": "Mandato (arts. 653 a 666), prepostos (1.169 a 1.173) e posse (1.196 a 1.203)", "date": "2027-02-12", "rev": {"24h": "2027-02-15", "7d": "2027-02-19"}}, {"id": "mt10", "d": "mt", "t": "Raciocínio lógico: diagramas lógicos", "date": "2027-02-12", "rev": {"24h": "2027-02-15", "7d": "2027-02-19"}}, {"id": "pc12", "d": "pc", "t": "Execução: arts. 782, 795, 806, 807 e 827 a 831 (citação e arresto)", "date": "2027-02-15", "rev": {"24h": "2027-02-16", "7d": "2027-02-22"}}, {"id": "pe8", "d": "pe", "t": "Arts. 319 a 327 e crimes de particular contra a administração (arts. 328 a 333)", "date": "2027-02-15", "rev": {"24h": "2027-02-16", "7d": "2027-02-22"}}, {"id": "ns8", "d": "ns", "t": "Resolução CNJ 354/2020 (arts. 1º, 8º a 10)", "date": "2027-02-16", "rev": {"24h": "2027-02-17", "7d": "2027-02-23"}}, {"id": "pt17", "d": "pt", "t": "Interpretação: bateria de questões Vunesp", "date": "2027-02-16", "rev": {"24h": "2027-02-17", "7d": "2027-02-23"}}, {"id": "pp10", "d": "pp", "t": "Nulidades (563 a 570), apelação (593) e habeas corpus (647 a 654)", "date": "2027-02-17", "rev": {"24h": "2027-02-18", "7d": "2027-02-24"}}, {"id": "mt11", "d": "mt", "t": "Raciocínio lógico: sequências numéricas e figurais", "date": "2027-02-17", "rev": {"24h": "2027-02-18", "7d": "2027-02-24"}}, {"id": "ad4", "d": "ad", "t": "Revisão e questões de Administrativo", "date": "2027-02-18", "rev": {"24h": "2027-02-19", "7d": "2027-02-25"}}, {"id": "pt18", "d": "pt", "t": "Concordância e regência: bateria de questões", "date": "2027-02-18", "rev": {"24h": "2027-02-19", "7d": "2027-02-25"}}, {"id": "pc13", "d": "pc", "t": "Penhora (arts. 832 a 846) e avaliação (arts. 870 a 875)", "date": "2027-02-19", "rev": {"24h": "2027-02-20", "7d": "2027-02-26"}}, {"id": "at5", "d": "at", "t": "Atualidades: revisão das notícias recentes", "date": "2027-02-19", "rev": {"24h": "2027-02-20", "7d": "2027-02-26"}}, {"id": "co5", "d": "co", "t": "Poder Judiciário (arts. 92 a 99, 125), MP (127) e Defensoria (134)", "date": "2027-02-22", "rev": {"24h": "2027-02-23"}}, {"id": "pt19", "d": "pt", "t": "Crase, colocação e pontuação: bateria de questões", "date": "2027-02-22", "rev": {"24h": "2027-02-23"}}, {"id": "ci8", "d": "ci", "t": "Penhor (arts. 1.431 a 1.472, itens do edital), tutela e curatela (1.728, 1.767, 1.775 a 1.778) e art. 1.997", "date": "2027-02-23", "rev": {"24h": "2027-02-24"}}, {"id": "in7", "d": "in", "t": "Informática: bateria de questões Vunesp", "date": "2027-02-23", "rev": {"24h": "2027-02-24"}}, {"id": "pe9", "d": "pe", "t": "Arts. 336, 337, 339 a 347, 357 e 359", "date": "2027-02-24", "rev": {"24h": "2027-02-25"}}, {"id": "ns9", "d": "ns", "t": "Lei 11.608/2003 (taxa judiciária)", "date": "2027-02-24", "rev": {"24h": "2027-02-25"}}, {"id": "pc14", "d": "pc", "t": "Recursos (arts. 994, 1.001, 1.003, 1.009, 1.010, 1.015, 1.022) e Lei 9.099 (arts. 8º, 9º, 18, 19)", "date": "2027-02-25", "rev": {"24h": "2027-02-26"}}, {"id": "mt12", "d": "mt", "t": "Matemática e RL: bateria Vunesp", "date": "2027-02-25", "rev": {"24h": "2027-02-26"}}, {"id": "pp11", "d": "pp", "t": "Arts. 762, 763, 792, 798, 798-A e Lei 9.099 (arts. 1º, 2º, 60 a 62, 66 a 68)", "date": "2027-02-26", "rev": {}}, {"id": "pt20", "d": "pt", "t": "Interpretação e coesão: bateria final", "date": "2027-02-26", "rev": {}}], "names": {"pc": "Processo Civil", "pp": "Processo Penal", "pe": "Direito Penal", "ci": "Direito Civil", "co": "Constitucional", "ad": "Administrativo", "ns": "Normas e leg. especial", "pt": "Português", "mt": "Matemática e RL", "in": "Informática", "at": "Atualidades e EPD"}, "counts": {"pc": 14, "pp": 11, "pe": 9, "ci": 8, "co": 5, "ad": 4, "ns": 9, "pt": 20, "mt": 12, "in": 7, "at": 5}}</script>
+<script>
+{
+const J=JSON.parse(document.getElementById('data').textContent);
+const DS={pc:['#efeafc','#8b74d6'],pp:['#e0eef9','#5a95c8'],pe:['#fbe3ea','#d67793'],ci:['#e3eedf','#6f9a63'],co:['#fde6da','#e08a62'],ad:['#fbf1cf','#c9a227'],ns:['#ddf2ea','#4fa58a'],pt:['#f3e1f5','#b06cc0'],mt:['#fdebd3','#d99442'],in:['#dcf0f2','#4d9fa8'],at:['#eef0d8','#8f9a45'],sm:['#e3dbfa','#5d47a8'],rv:['#eeebf2','#8a8399'],qb:['#e6ebf3','#6d7fa0'],dc:['#fadcd3','#c96a55']};
+const NM=Object.assign({},J.names,{sm:'Simulado',rv:'Revisão',qb:'Questões',dc:'Discursiva'});
+const Q={pt:15,pc:null,pp:null,pe:null,ci:null,co:null,ad:null,ns:null,mt:7,in:5,at:3};
+const ESP=['pc','pp','pe','ci','co','ad','ns'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmt=s=>{const d=pd(s);return WD[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()]};
+const short=s=>{const d=pd(s);return d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0')};
+const h1=m=>(Math.round(m/6)/10).toLocaleString('pt-BR');
+const chip=k=>`<span class="chip" style="--k:${DS[k][1]};background:${DS[k][0]}">${esc(NM[k])}</span>`;
+const KEY='tjsp-oficial-planner-v1';
+let S={done:{},q:[],notes:'',ck:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const U={};J.units.forEach(u=>U[u.id]=u);
+const TODAY=iso(new Date());
+const PROVA='2027-03-14';
+const byDate={};J.plan.forEach(p=>byDate[p.date]=p);
+const ids=p=>p.items.map(i=>i.id).concat((p.rev||[]).map(r=>r.id));
+const phase=s=>s<'2027-02-01'?'f1':s<'2027-03-01'?'f2':'f3';
+const dayMin=p=>p.items.reduce((a,i)=>a+i.m,0)+((p.rev&&p.rev.length)?20:0);
+const totMin=J.plan.reduce((a,p)=>a+dayMin(p),0);
+const studyDays=J.plan.filter(p=>p.kind==='study');
+const allIds=studyDays.flatMap(ids);
+
+/* countdown + stats */
+const left=Math.round((pd(PROVA)-pd(TODAY))/864e5);
+const cd=document.getElementById('cd');
+if(left>0)cd.innerHTML=left+'<small>'+(left===1?'dia':'dias')+'</small>';
+else if(left===0){cd.innerHTML='Hoje!';document.getElementById('cdTxt').textContent='É dia de prova. Boa sorte!'}
+else{cd.innerHTML='✓';document.getElementById('cdTxt').textContent='Prova realizada em 14/03/2027.'}
+const nRev=J.plan.reduce((a,p)=>a+(p.rev||[]).length,0);
+document.getElementById('stats').innerHTML=[[studyDays.length,'dias de estudo'],['≈'+Math.round(totMin/60)+' h','planejadas'],[J.units.length,'tópicos do edital'],[nRev,'revisões'],[4,'simulados'],[5,'treinos de discursiva']].map(([a,b])=>`<div class="st"><b>${a}</b><span>${b}</span></div>`).join('');
+
+/* trail */
+function drawTrail(){
+ const start=pd('2026-12-07');let h='';const ml=[];
+ for(let w=0;w<14;w++){const d0=new Date(start);d0.setDate(d0.getDate()+w*7);
+  let lab='';for(let k=0;k<7;k++){const dd=new Date(d0);dd.setDate(dd.getDate()+k);if(dd.getDate()===1||(w===0&&k===1))lab=MES[dd.getMonth()]}
+  ml.push(`<span>${lab}</span>`);
+  for(let k=0;k<7;k++){const dd=new Date(d0);dd.setDate(dd.getDate()+k);const s=iso(dd);const p=byDate[s];
+   let c='dt',t='';
+   if(!p)c+=' pre';else if(p.kind==='prova'){c+=' prova';t='★'}else if(p.kind==='off')c+=' off';
+   else{c+=' '+phase(s);const L=ids(p),n=L.filter(i=>S.done[i]).length;if(n===L.length)c+=' done';else if(n)c+=' part'}
+   if(s===TODAY)c+=" now";
+   h+=`<div class="${c}" title="${p?fmt(s):''}">${t}</div>`}}
+ document.getElementById('dots').innerHTML=h;document.getElementById('ml').innerHTML=ml.join('');
+ const n=allIds.filter(i=>S.done[i]).length;const pc=100*n/allIds.length;document.getElementById('pct').textContent=(pc>0&&pc<1?'menos de 1':Math.round(pc))+'% concluído';
+}
+
+/* tasks */
+const taskHTML=i=>`<label class="task${S.done[i.id]?' ok':''}" style="--t:${DS[i.d][0]};--k:${DS[i.d][1]}"><input type="checkbox" data-id="${i.id}"${S.done[i.id]?' checked':''}><span><span class="tt">${esc(i.t)}</span><br><span class="ty">${chip(i.d)} · ${esc(i.ty)}</span></span><span class="mn">${i.m} min</span></label>`;
+const revHTML=p=>p.rev&&p.rev.length?`<div class="revbox"><div class="h"><span>Revisões do dia</span><span>20 min</span></div>${p.rev.map(r=>{const u=U[r.u];return `<label class="rv${S.done[r.id]?' ok':''}"><input type="checkbox" data-id="${r.id}"${S.done[r.id]?' checked':''}><span class="tag">${r.tag}</span><span>${esc(NM[u.d])}: ${esc(u.t)}</span></label>`}).join('')}</div>`:'';
+function dayHTML(p){
+ const s=p.date;
+ if(p.kind==='off')return `<div class="day offd" data-date="${s}"><div class="dh"><b>${fmt(s)}</b><span class="sm2">folga</span></div><p style="margin:6px 0 0;font-size:14px">${s.slice(5)==='12-24'||s.slice(5)==='12-25'?'Natal: descanso.':s>='2026-12-31'&&s<='2027-01-04'?'Pausa de Ano-Novo.':'Descanso ou reposição de atrasos.'}</p></div>`;
+ if(p.kind==='prova')return `<div class="day prv" data-date="${s}"><div class="dh"><b>${fmt(s)}</b><span class="chip" style="--k:#d67793;background:#fff">Prova</span></div><p style="margin:8px 0 0">Prova objetiva (70) + discursiva (2), à tarde. Documento original com foto e caneta preta.</p></div>`;
+ return `<div class="day${s===TODAY?' is-today':''}" data-date="${s}" id="d${s}"><div class="dh"><b>${fmt(s)}</b><span class="sm2">${h1(dayMin(p))} h</span></div>${revHTML(p)}${p.items.map(taskHTML).join('')}${LS[s]?`<button class="lsn" data-lesson="${s}">Aula do dia: explicação e questões</button>`:'<p class="nolsn">Aula deste dia: peça a continuação ao Claude.</p>'}</div>`;
+}
+
+/* weeks */
+const META=['Largada: abrir CPC, CPP, Penal, Civil e Normas da Corregedoria, e começar interpretação de texto','Primeira volta completa: Constitucional, Administrativo, EPD e Windows entram no ciclo','Semana até 23/12 e sábado 26/12: competência no CPC e no CPP, pessoas naturais','Só 28 a 30/12: manter o ritmo antes da pausa de Ano-Novo','Volta em 5/01: revisões acumuladas, remédios constitucionais e testemunhas','Oficial de justiça no CPC (arts. 149 a 155), busca e apreensão e Simulado 1 no sábado','Corrigir o Simulado 1, prisão em flagrante e fé pública, e a 1ª discursiva','Semana-chave: citação no CPC e no CPP, crase e lógica','Intimações, administração pública na CF, crimes de funcionário e Simulado 2','Carnaval (8 e 9/02): parte 2 do Simulado 2, execução fiscal, pontuação e cumprimento de sentença','Penhora e execução, crimes de particular contra a administração e Res. CNJ 354','Fechar o edital até 26/02: recursos, Lei 11.608, baterias finais e Simulado 3','Reta final: só revisão geral, questões e Simulado 4','Semana da prova: revisão leve, discursiva cronometrada e descanso'];
+const weeks=[];for(let w=0;w<14;w++){const d0=pd('2026-12-07');d0.setDate(d0.getDate()+w*7);const ds=[];for(let k=0;k<7;k++){const dd=new Date(d0);dd.setDate(dd.getDate()+k);if(byDate[iso(dd)])ds.push(byDate[iso(dd)])}weeks.push(ds)}
+const wRange=ds=>{const a=pd(ds[0].date),b=pd(ds[ds.length-1].date);return a.getDate()+(a.getMonth()!==b.getMonth()?' '+MES[a.getMonth()]:'')+' a '+b.getDate()+' '+MES[b.getMonth()]};
+const wProg=ds=>{const L=ds.filter(p=>p.kind==='study').flatMap(ids);return L.length?Math.round(100*L.filter(i=>S.done[i]).length/L.length):0};
+function drawWeeks(){
+ document.getElementById('weeks').innerHTML=weeks.map((ds,w)=>{const ks=[...new Set(ds.flatMap(p=>p.items.map(i=>i.d)))].filter(k=>J.names[k]||k==='sm'||k==='dc');const pr=wProg(ds);
+  return `<div class="wk"><div class="wn">${w+1}</div><div class="wm"><b>${esc(META[w])}</b><span>${wRange(ds)} · ${ds.filter(p=>p.kind==='study').length} dias de estudo</span><div class="wchips">${ks.map(chip).join('')}</div></div><div class="wp"><div class="bar"><i style="width:${pr}%;--k:#a9c79f;background:#8fb884"></i></div><span class="num">${pr}%</span></div></div>`}).join('');
+}
+
+/* daily */
+const curW=Math.max(0,Math.min(13,Math.floor((pd(TODAY)-pd('2026-12-07'))/(7*864e5))));
+function drawDaily(){
+ const open=new Set([...document.querySelectorAll('details.wkd[open]')].map(d=>d.dataset.w));
+ const first=!document.querySelector('details.wkd');
+ document.getElementById('daily').innerHTML=weeks.map((ds,w)=>`<details class="wkd" data-w="${w}"${(first?w===curW:open.has(String(w)))?' open':''}><summary><h3>Semana ${w+1} · ${wRange(ds)}</h3><span class="sm2">${wProg(ds)}% feito</span></summary><div class="days">${ds.map(dayHTML).join('')}</div></details>`).join('');
+}
+
+/* today */
+function drawToday(){
+ let s=TODAY,lede='';
+ if(s<'2026-12-08'){s='2026-12-08';lede='Seus estudos começam na terça, 8 de dezembro. Este é o primeiro dia:'}
+ else if(s>PROVA){document.getElementById('hojeL').textContent='A prova já passou. Parabéns pela jornada!';document.getElementById('hojeBox').innerHTML='<p class="empty">Gabarito previsto para 17/03/2027.</p>';return}
+ else if(byDate[s]&&byDate[s].kind==='off'){let n=pd(s);do{n.setDate(n.getDate()+1)}while(byDate[iso(n)]&&byDate[iso(n)].kind==='off');lede='Hoje é folga. Se algo ficou para trás, reponha. Próximo dia de estudo:';s=iso(n)}
+ else lede='Suas tarefas de hoje. Marque cada uma ao terminar.';
+ document.getElementById('hojeT').textContent=s===TODAY?'Hoje, '+fmt(s):'Próximo: '+fmt(s);
+ document.getElementById('hojeL').textContent=lede;
+ const p=byDate[s];document.getElementById('hojeBox').innerHTML=p?dayHTML(p).replace(' is-today','').replace(/id="d[^"]+"/,''):'';
+}
+
+/* overview */
+function drawOverview(){
+ const mins={};J.units.forEach(u=>mins[u.d]=(mins[u.d]||0)+50);
+ const row=k=>{const q=Q[k];return `<div class="dr" style="--k:${DS[k][1]}">${chip(k)}<div class="bar"><i style="width:${q?Math.round(q/70*100):0}%"></i></div><span class="num">${q??'–'}</span><span class="num">${h1(mins[k])} h</span></div>`};
+ const espH=ESP.reduce((a,k)=>a+mins[k],0);
+ document.getElementById('ovRows').innerHTML=`<p class="bk">Bloco I · elimina</p>${row('pt')}<p class="bk">Bloco II · elimina · 40 questões no total (o edital não divide por disciplina)</p><div class="dr" style="--k:#8b74d6"><b style="font-size:14px">Conhecimentos Específicos</b><div class="bar"><i style="width:${Math.round(40/70*100)}%"></i></div><span class="num">40</span><span class="num">${Math.round(espH/60)} h</span></div>${ESP.map(row).join('')}<p class="bk">Bloco III · só classifica</p>${['mt','in','at'].map(row).join('')}<p class="rf" style="margin:12px 0 0">Horas de conteúdo novo (blocos de 50 min). Revisões, questões de sábado e simulados somam o restante das ≈${Math.round(totMin/60)} h.</p>`;
+}
+
+/* months */
+function drawMonths(){
+ const KD={'2026-12-10':'Fim das inscrições','2026-12-11':'Pagar boleto','2027-01-07':'Listas de cotas','2027-03-14':'PROVA','2027-03-17':'Gabarito'};
+ const PH={11:['Base','#efeafc','#5d47a8'],0:['Base','#efeafc','#5d47a8'],1:['Consolidação','#e0eef9','#3f78ab'],2:['Reta final','#fde6da','#b8603b']};
+ const ms=[[2026,11],[2027,0],[2027,1],[2027,2]];
+ document.getElementById('months').innerHTML=ms.map(([y,m])=>{
+  const first=new Date(y,m,1),nd=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+  let cells='SEG TER QUA QUI SEX SÁB DOM'.split(' ').map(w=>`<div class="wd">${w[0]+w.slice(1).toLowerCase()}</div>`).join('');
+  for(let i=0;i<off;i++)cells+='<div class="cd no"></div>';
+  const cnt={};let nds=0;
+  for(let d=1;d<=nd;d++){const s=iso(new Date(y,m,d)),p=byDate[s];let c='cd',inner='';
+   if(!p)c+=' no';else if(p.kind==='off')c+=' off';
+   else if(p.kind==='study'){nds++;const ks=[...new Set(p.items.map(i=>i.d))];ks.forEach(k=>{if(J.names[k])cnt[k]=(cnt[k]||0)+1});inner=`<div class="ds">${ks.map(k=>`<i style="background:${DS[k][1]}" title="${esc(NM[k])}"></i>`).join('')}</div>`;const L=ids(p);if(L.every(i=>S.done[i]))c+=' done'}
+   if(KD[s]){c+=' key';inner+=`<span class="kt">${KD[s]}</span>`}
+   cells+=`<div class="${c}"><span class="d">${d}</span>${inner}</div>`}
+  const ph=PH[m];const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k])=>NM[k]).join(', ');
+  return `<div class="card"><div class="mh"><h3>${MESL[m]} ${y}</h3><span class="ph" style="background:${ph[1]};color:${ph[2]}">${ph[0]}</span></div><div class="cal">${cells}</div><p class="msum">${nds} dias de estudo${m===2?' · só revisão e simulados':top?' · mais tempo em '+esc(top):''}</p></div>`}).join('');
+}
+
+/* revisions table */
+function drawRev(){
+ const order=['pc','pp','pe','ci','co','ad','ns','pt','mt','in','at'];
+ const cell=(u,tag,lab)=>{const d=u.rev[tag];if(!d)return `<td class="c" data-l="${lab}"><span class="rf">revisão geral (mar)</span></td>`;const id=`r${tag}-${u.id}`;return `<td class="c" data-l="${lab}"><label><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}>${short(d)}</label></td>`};
+ document.querySelector('#revT tbody').innerHTML=order.map(k=>`<tr class="gh" style="--t:${DS[k][0]}"><td colspan="5">${esc(NM[k])}</td></tr>`+J.units.filter(u=>u.d===k).sort((a,b)=>a.date<b.date?-1:1).map(u=>`<tr><td data-l="Tópico">${esc(u.t)}</td><td class="c" data-l="Estudado"><label><input type="checkbox" data-id="${u.id}"${S.done[u.id]?' checked':''}>${short(u.date)}</label></td>${cell(u,'24h','24 h')}${cell(u,'7d','7 dias')}${cell(u,'30d','30 dias')}</tr>`).join('')).join('');
+}
+
+/* questions */
+const QD=['pt','pc','pp','pe','ci','co','ad','ns','mt','in','at'];
+document.getElementById('qDisc').innerHTML=QD.map(k=>`<option value="${k}">${esc(NM[k])}</option>`).join('');
+document.getElementById('qDate').value=TODAY;
+function drawQ(){
+ const agg={};S.q.forEach(r=>{agg[r.d]=agg[r.d]||[0,0];agg[r.d][0]+=r.ok;agg[r.d][1]+=r.tot});
+ const T=S.q.reduce((a,r)=>[a[0]+r.ok,a[1]+r.tot],[0,0]);
+ document.getElementById('qHead').textContent=T[1]?`Aproveitamento: ${Math.round(100*T[0]/T[1])}% em ${T[1]} questões`:'Aproveitamento por disciplina';
+ document.getElementById('qSum').innerHTML=QD.map(k=>{const a=agg[k];const p=a?Math.round(100*a[0]/a[1]):0;return `<div class="qr" style="--k:${p&&p<50?'#e08a62':DS[k][1]}">${chip(k)}<div class="bar"><i style="width:${p}%"></i></div><span class="num">${a?p+'% · '+a[0]+'/'+a[1]:'–'}</span></div>`}).join('');
+ document.getElementById('qLog').innerHTML=S.q.length?'<table><thead><tr><th>Data</th><th>Disciplina</th><th class="num">Acertos</th><th></th></tr></thead><tbody>'+S.q.map((r,i)=>`<tr><td class="c">${short(r.date)}</td><td>${esc(NM[r.d]||'')}</td><td class="num">${r.ok}/${r.tot}</td><td><button class="x" data-del="${i}" aria-label="Apagar">×</button></td></tr>`).reverse().join('')+'</tbody></table>':'<p class="empty">Nenhuma bateria registrada ainda. A primeira está marcada para sábado, 12/12.</p>';
+}
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const ok=+document.getElementById('qOk').value,tot=+document.getElementById('qTot').value,m=document.getElementById('qMsg');
+ if(!(tot>0)||ok<0||ok>tot){m.textContent='Os acertos não podem passar do total.';return}
+ S.q.push({date:document.getElementById('qDate').value||TODAY,d:document.getElementById('qDisc').value,ok,tot});save();drawQ();m.textContent='Registrado!';document.getElementById('qOk').value='';document.getElementById('qTot').value=''});
+document.getElementById('qLog').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.q.splice(+b.dataset.del,1);save();drawQ()});
+
+/* checklist */
+const CK=[['Conferir local e horário','No edital de convocação (DJE) e na área do candidato da Vunesp. SMS e e-mail são só avisos; se não chegarem até 3 dias antes, ligue (11) 3874-6300.'],['Documento original com foto','RG, CIN, CNH, passaporte, CTPS, carteira de conselho de classe, entre outros. Valem também os apps oficiais do RG, CNH, CIN e e-Título com foto. Cópia, protocolo e boletim de ocorrência não valem.'],['Canetas esferográficas de tinta preta','Leve duas ou três. Na discursiva, só preta ou azul-escura; nada a lápis.'],['Trajeto testado','Prova à tarde, em local da comarca sede da sua RAJ. Saia com folga para chegar antes de os portões fecharem.'],['Água e lanche leve','Se permitidos pelas regras do edital de convocação; são 5 horas de prova.'],['Dormir bem sexta e sábado','Sábado, 13/03, só 1h de revisão leve e mais nada.'],['Discursiva cronometrada na quinta (11/03)','Duas respostas, 35 min cada, sobre Específicos.']];
+function drawCk(){document.getElementById('ckl').innerHTML=CK.map(([t,s],i)=>`<label class="ck"><input type="checkbox" data-ck="${i}"${S.ck[i]?' checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}
+document.getElementById('ckl').addEventListener('change',e=>{const c=e.target.dataset.ck;if(c==null)return;S.ck[c]=e.target.checked;save()});
+
+/* notes */
+const nt=document.getElementById('notes');nt.value=S.notes||'';let tm;nt.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{S.notes=nt.value;save()},300)});
+
+/* global checkbox sync */
+function all(){drawTrail();drawWeeks();drawMonths();drawDaily();drawToday();drawRev()}
+document.body.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;if(e.target.checked)S.done[id]=true;else delete S.done[id];save();
+ document.querySelectorAll(`input[data-id="${id}"]`).forEach(x=>{x.checked=e.target.checked;const l=x.closest('.task,.rv');if(l)l.classList.toggle('ok',e.target.checked)});
+ drawTrail();drawWeeks();drawMonths();document.querySelectorAll('details.wkd').forEach(d=>{d.querySelector('summary .sm2').textContent=wProg(weeks[+d.dataset.w])+'% feito'})});
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details.wkd').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details.wkd').forEach(d=>d.open=false);
+document.getElementById('goToday').onclick=()=>{let s=TODAY<'2026-12-08'?'2026-12-08':TODAY;const el=document.querySelector(`.day[data-date="${s}"]`)||document.querySelector('.day');const det=el&&el.closest('details');if(det)det.open=true;if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.wkd').forEach(d=>d.open=true));
+
+/* lessons */
+const LS={"2026-12-08": "content/d01-07.json", "2026-12-09": "content/d01-07.json", "2026-12-10": "content/d01-07.json", "2026-12-11": "content/d01-07.json", "2026-12-12": "content/d01-07.json", "2026-12-14": "content/d01-07.json", "2026-12-15": "content/d01-07.json"};
+S.ans=S.ans||{};S.gab=S.gab||{};S.lr=S.lr||{};
+const LC={};
+const lget=f=>LC[f]?Promise.resolve(LC[f]):fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>(LC[f]=j));
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\*(\S[^*]*?)\*/g,'<i>$1</i>');
+function md(src){const L=src.trim().split('\n');let h='',i=0;const LI=/^(\s*)([-*]|\d+\.) (.*)$/;
+ while(i<L.length){const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(l.startsWith('### ')){h+='<h5>'+inl(l.slice(4))+'</h5>';i++;continue}
+  if(l.startsWith('## ')){h+='<h4>'+inl(l.slice(3))+'</h4>';i++;continue}
+  if(l.startsWith('> ')){h+='<p class="pg">'+inl(l.slice(2))+'</p>';i++;continue}
+  if(l.startsWith('|')){const R=[];while(i<L.length&&L[i].startsWith('|'))R.push(L[i++]);const cl=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());const hd=cl(R[0]);
+   h+='<div class="scroll"><table class="stack"><thead><tr>'+hd.map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>'+R.slice(2).map(r=>'<tr>'+cl(r).map((c,k)=>'<td data-l="'+esc(hd[k]||'')+'">'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+  if(LI.test(l)){let out='';const st=[];while(i<L.length&&LI.test(L[i])){const m=L[i].match(LI);const lv=m[1].length>=4?1:0,tg=/\d/.test(m[2])?'ol':'ul';
+    while(st.length>lv+1)out+='</li></'+st.pop()+'>';
+    if(st.length===lv+1)out+='</li>';else{out+='<'+tg+'>';st.push(tg)}
+    out+='<li>'+inl(m[3]);i++}
+   while(st.length)out+='</li></'+st.pop()+'>';h+=out;continue}
+  const p=[];while(i<L.length&&L[i].trim()&&!/^(#|> |\||\s*([-*]|\d+\.) )/.test(L[i]))p.push(L[i++]);h+='<p>'+inl(p.join(' '))+'</p>'}
+ return h}
+const LET='ABCDE';
+let lvDay=null,lvOpener=null;
+const qHTML=(q,n)=>{const a=S.ans[q.id];return `<div class="qc" id="q-${q.id}"><div class="qm"><b>Questão ${n}</b>${chip(q.d)}<span>Questão inédita (estilo Vunesp)</span></div><p class="qe">${esc(q.e)}</p>${q.a.map((t,k)=>`<button class="alt" data-q="${q.id}" data-k="${k}" aria-pressed="${a===k}"><span class="lt">(${LET[k]})</span><span>${esc(t)}</span></button>`).join('')}</div>`};
+const revItem=(r,n)=>{const a=S.ans[r.id];const done=a!=null;return `<div class="qc"><div class="qm"><b>${n}</b><span class="tag" style="font-weight:800;background:#efeafc;color:#5d47a8;border-radius:8px;padding:1px 7px">${r.tag==='semana'?'revisão da semana':r.tag}</span></div><p class="qe">${esc(r.e)}</p>${r.a.map((t,k)=>`<button class="alt${done?(k===r.c?' ok':(k===a?' bad':'')):''}" data-r="${r.id}" data-k="${k}" aria-pressed="${a===k}"><span class="lt">${k?'F':'V'}</span><span>${esc(t)}</span></button>`).join('')}${done?`<p class="fb"><b>${a===r.c?'Acertou.':'Errou.'}</b> ${esc(r.w[r.c])}</p>`:''}</div>`};
+function gabHTML(D){const qs=D.q;let ok=0;const items=qs.map((q,n)=>{const a=S.ans[q.id];if(a===q.c)ok++;
+  return `<div class="gi"><div class="qm"><b>Questão ${n+1}</b>${chip(q.d)}<span>Gabarito: <b>${LET[q.c]}</b> · Sua resposta: <b>${a==null?'em branco':LET[a]}</b> ${a===q.c?'✓':'✗'}</span></div><ul>${q.a.map((t,k)=>`<li class="${k===q.c?'c':'x'}"><span class="mk">${LET[k]} ${k===q.c?'✓':'✗'}</span><span>${esc(q.w[k])}</span></li>`).join('')}</ul></div>`}).join('');
+ const reg=S.lr[D.date];
+ return `<div class="gbar"><span class="score">${ok} de ${qs.length}</span><span class="sm2">${Math.round(100*ok/qs.length)}% de acertos</span><button id="lvReg"${reg?' disabled':''}>${reg?'Registrado no tracker':'Registrar no tracker de questões'}</button><button id="lvReset">Refazer as questões</button></div>${items}`}
+function lvRender(D){
+ const sec=[];if(D.rev.length)sec.push(['lv-rev','Revisão rápida']);D.topics.forEach((t,k)=>sec.push(['lv-m'+k,D.sim?'Como fazer':NM[t.d]]));sec.push(['lv-q',D.sim?'Simulado':'Questões']);sec.push(['lv-gab','Gabarito']);
+ document.getElementById('lvN').innerHTML=sec.map(([id,t])=>`<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('');
+ let h='';
+ if(D.rev.length)h+=`<section class="lvs" id="lv-rev"><h3>Revisão rápida</h3><p class="sm2" style="margin:-4px 0 12px">Revisão espaçada de 1, 7 e 30 dias. Toque em V ou F; a resposta aparece na hora.</p>${D.rev.map((r,k)=>revItem(r,k+1)).join('')}</section>`;
+ D.topics.forEach((t,k)=>{h+=`<section class="lvs" id="lv-m${k}"><h3>${D.sim?'Simulado semanal':'Matéria '+(k+1)}</h3><div class="aula"><div class="ttl">${chip(t.d)}</div><h4 style="margin-top:4px">${esc(t.t)}</h4>${md(t.md)}</div></section>`});
+ h+=`<section class="lvs" id="lv-q"><h3>${D.sim?'Simulado: '+D.q.length+' questões':'Questões do dia'}</h3><p class="sm2" style="margin:-4px 0 12px">Escolha uma alternativa em cada questão. O gabarito comentado fica no fim, separado.</p>`;
+ let tx=D.text&&D.q.findIndex(q=>q.e.startsWith('(Texto)'));
+ D.q.forEach((q,n)=>{if(D.text&&n===tx)h+=`<div class="txt"><p><b>${esc(D.text.title)}</b></p>${D.text.body.split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('')}<p class="sm2" style="margin:0">${esc(D.text.note)}</p></div>`;h+=qHTML(q,n+1)});
+ h+=`</section><section class="lvs" id="lv-gab" style="padding-bottom:28px"><h3>Gabarito comentado</h3><div id="lvG">${S.gab[D.date]?gabHTML(D):`<p>Responda às questões e depois toque no botão. Questões em branco contam como erradas.</p><button id="lvShow">Corrigir e ver gabarito comentado</button>`}</div></section>`;
+ document.getElementById('lvB').innerHTML=h;
+}
+function lvOpen(s,opener){const f=LS[s];if(!f)return;lvOpener=opener||null;const lv=document.getElementById('lv');
+ document.getElementById('lvD').textContent=fmt(s);document.getElementById('lvT').textContent='Aula do dia';document.getElementById('lvB').innerHTML='<p class="lvs">Carregando…</p>';document.getElementById('lvN').innerHTML='';
+ lv.hidden=false;document.documentElement.style.overflow='hidden';lv.scrollTop=0;document.getElementById('lvX').focus();
+ lget(f).then(all=>{const D=all.find(d=>d.date===s);if(!D)throw new Error('sem dia');lvDay=D;document.getElementById('lvT').textContent='Dia '+D.n+(D.sim?' · Simulado semanal':' · '+D.topics.map(t=>NM[t.d]).join(' e '));lvRender(D)})
+  .catch(()=>{document.getElementById('lvB').innerHTML='<p class="lvs">Não consegui carregar a aula. Verifique a conexão e tente de novo.</p>'})}
+function lvClose(){document.getElementById('lv').hidden=true;document.documentElement.style.overflow='';lvDay=null;if(lvOpener&&document.body.contains(lvOpener))lvOpener.focus()}
+document.getElementById('lvX').onclick=lvClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('lv').hidden)lvClose()});
+document.getElementById('lv').addEventListener('click',e=>{if(e.target.id==='lv')lvClose()});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)lvOpen(b.dataset.lesson,b)});
+document.getElementById('lvB').addEventListener('click',e=>{const D=lvDay;if(!D)return;
+ const al=e.target.closest('.alt');
+ if(al&&al.dataset.q){if(S.gab[D.date])return;const id=al.dataset.q,k=+al.dataset.k;S.ans[id]=k;save();al.parentElement.querySelectorAll('.alt').forEach(x=>x.setAttribute('aria-pressed',String(x===al)));return}
+ if(al&&al.dataset.r){const id=al.dataset.r;if(S.ans[id]!=null)return;S.ans[id]=+al.dataset.k;save();const r=D.rev.find(x=>x.id===id);const box=al.closest('.qc');box.outerHTML=revItem(r,D.rev.indexOf(r)+1);return}
+ if(e.target.id==='lvShow'){S.gab[D.date]=true;save();document.getElementById('lvG').innerHTML=gabHTML(D);document.querySelectorAll('#lv-q .alt').forEach(x=>{const q=D.q.find(y=>y.id===x.dataset.q),k=+x.dataset.k;if(k===q.c)x.classList.add('ok');else if(S.ans[q.id]===k)x.classList.add('bad')});return}
+ if(e.target.id==='lvReg'){const agg={};D.q.forEach(q=>{agg[q.d]=agg[q.d]||[0,0];agg[q.d][1]++;if(S.ans[q.id]===q.c)agg[q.d][0]++});Object.entries(agg).forEach(([d,[ok,tot]])=>S.q.push({date:D.date,d,ok,tot}));S.lr[D.date]=true;save();drawQ();e.target.disabled=true;e.target.textContent='Registrado no tracker';return}
+ if(e.target.id==='lvReset'){D.q.forEach(q=>delete S.ans[q.id]);delete S.gab[D.date];save();lvRender(D);document.getElementById('lv-q').scrollIntoView();return}
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
+document.getElementById('lvN').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;e.preventDefault();document.getElementById(j.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+drawOverview();all();drawQ();drawCk();
+}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
