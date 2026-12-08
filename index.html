@@ -388,6 +388,17 @@ input[type=date],input[type=number],select,textarea{font-size:16px;font-family:N
 .aula li{margin:4px 0}
 .aula code{overflow-wrap:anywhere;background:#f3f0f6;border-radius:6px;padding:1px 6px;font-size:14px}
 .aula table{margin:10px 0}
+.lei{margin:14px 0 18px;border:1px solid #d9e6f3;border-left:4px solid #5a95c8;border-radius:14px;background:#f5f9fd}
+.lei summary{cursor:pointer;list-style:none;padding:10px 14px;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#2f5f8a;touch-action:manipulation}
+.lei summary::-webkit-details-marker{display:none}
+.lei summary::after{content:"ocultar";margin-left:auto;font-weight:600;font-size:13px;color:#5a95c8}
+.lei:not([open]) summary::after{content:"mostrar"}
+.lei summary span{background:#e0eef9;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.lt{padding:0 16px 6px;font-size:15px;line-height:1.6;color:#2b3440}
+.lt p{margin:0 0 6px;max-width:72ch}
+.lt p.la{margin-top:4px}
+.lsp{height:8px}
+.lsrc{margin:0;padding:0 16px 12px;font-size:12px;color:var(--mut)}
 .pg{background:#fff4e8;border-left:4px solid #f0a873;border-radius:12px;padding:10px 14px}
 .ttl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .txt{background:#fbfaf6;border:1px dashed #ded5c6;border-radius:16px;padding:14px 16px;margin:0 0 16px}
@@ -595,6 +606,8 @@ function md(src){const L=src.trim().split('\n');let h='',i=0;const LI=/^(\s*)([-
   if(l.startsWith('### ')){h+='<h5>'+inl(l.slice(4))+'</h5>';i++;continue}
   if(l.startsWith('## ')){h+='<h4>'+inl(l.slice(3))+'</h4>';i++;continue}
   if(l.startsWith('> ')){h+='<p class="pg">'+inl(l.slice(2))+'</p>';i++;continue}
+  if(l.startsWith('>>> ')){const ttl=l.slice(4);i++;let body='',src='';while(i<L.length&&L[i].startsWith('>>')){const x=L[i];if(x.startsWith('>>! '))src=x.slice(4);else{const t=x.slice(3);if(!t.trim())body+='<div class="lsp"></div>';else body+='<p'+(/^Art\. /.test(t)?' class="la"':'')+'>'+esc(t).replace(/^(Art\. [^ ]+(?: -)?)/,'<b>$1</b>')+'</p>'}i++}
+   h+='<details class="lei" open><summary><span>Como está na lei</span> '+esc(ttl)+'</summary><div class="lt">'+body+'</div>'+(src?'<p class="lsrc">'+esc(src)+'</p>':'')+'</details>';continue}
   if(l.startsWith('|')){const R=[];while(i<L.length&&L[i].startsWith('|'))R.push(L[i++]);const cl=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());const hd=cl(R[0]);
    h+='<div class="scroll"><table class="stack"><thead><tr>'+hd.map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>'+R.slice(2).map(r=>'<tr>'+cl(r).map((c,k)=>'<td data-l="'+esc(hd[k]||'')+'">'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
   if(LI.test(l)){let out='';const st=[];while(i<L.length&&LI.test(L[i])){const m=L[i].match(LI);const lv=m[1].length>=4?1:0,tg=/\d/.test(m[2])?'ol':'ul';
@@ -602,7 +615,7 @@ function md(src){const L=src.trim().split('\n');let h='',i=0;const LI=/^(\s*)([-
     if(st.length===lv+1)out+='</li>';else{out+='<'+tg+'>';st.push(tg)}
     out+='<li>'+inl(m[3]);i++}
    while(st.length)out+='</li></'+st.pop()+'>';h+=out;continue}
-  const p=[];while(i<L.length&&L[i].trim()&&!/^(#|> |\||\s*([-*]|\d+\.) )/.test(L[i]))p.push(L[i++]);h+='<p>'+inl(p.join(' '))+'</p>'}
+  const p=[];while(i<L.length&&L[i].trim()&&!/^(#|> |>>|\||\s*([-*]|\d+\.) )/.test(L[i]))p.push(L[i++]);h+='<p>'+inl(p.join(' '))+'</p>'}
  return h}
 const LET='ABCDE';
 let lvDay=null,lvOpener=null;
