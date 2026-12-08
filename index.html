@@ -406,6 +406,8 @@ input[type=date],input[type=number],select,textarea{font-size:16px;font-family:N
 .qc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .qm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
 .qm b{color:var(--ink);font-size:15px}
+.qsrc{background:#e3eedf;color:#3f6b35;border-radius:8px;padding:2px 8px;font-weight:700}
+.qsrc a{color:#3f6b35;display:inline-block;padding:6px 0}
 .qe{font-weight:700;margin:0 0 10px}
 .alt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;background:#faf8fc;border:1.5px solid #ece6f4;border-radius:14px;padding:10px 12px;margin-top:6px;font:15px/1.45 Nunito,sans-serif;color:var(--ink);min-height:44px;cursor:pointer;touch-action:manipulation}
 .alt .lt{font-weight:800;color:#5d47a8}
@@ -619,10 +621,10 @@ function md(src){const L=src.trim().split('\n');let h='',i=0;const LI=/^(\s*)([-
  return h}
 const LET='ABCDE';
 let lvDay=null,lvOpener=null;
-const qHTML=(q,n)=>{const a=S.ans[q.id];return `<div class="qc" id="q-${q.id}"><div class="qm"><b>Questão ${n}</b>${chip(q.d)}<span>Questão inédita (estilo Vunesp)</span></div><p class="qe">${esc(q.e)}</p>${q.a.map((t,k)=>`<button class="alt" data-q="${q.id}" data-k="${k}" aria-pressed="${a===k}"><span class="lt">(${LET[k]})</span><span>${esc(t)}</span></button>`).join('')}</div>`};
+const qHTML=(q,n)=>{const a=S.ans[q.id];return `<div class="qc" id="q-${q.id}"><div class="qm"><b>Questão ${n}</b>${chip(q.d)}${q.src?`<span class="qsrc">${esc(q.src)}${q.url?` · <a href="${esc(q.url)}" target="_blank" rel="noopener">ver prova original</a>`:''}</span>`:'<span>Questão inédita (estilo Vunesp)</span>'}</div><p class="qe">${esc(q.e)}</p>${q.a.map((t,k)=>`<button class="alt" data-q="${q.id}" data-k="${k}" aria-pressed="${a===k}"><span class="lt">(${LET[k]})</span><span>${esc(t)}</span></button>`).join('')}</div>`};
 const revItem=(r,n)=>{const a=S.ans[r.id];const done=a!=null;return `<div class="qc"><div class="qm"><b>${n}</b><span class="tag" style="font-weight:800;background:#efeafc;color:#5d47a8;border-radius:8px;padding:1px 7px">${r.tag==='semana'?'revisão da semana':r.tag}</span></div><p class="qe">${esc(r.e)}</p>${r.a.map((t,k)=>`<button class="alt${done?(k===r.c?' ok':(k===a?' bad':'')):''}" data-r="${r.id}" data-k="${k}" aria-pressed="${a===k}"><span class="lt">${k?'F':'V'}</span><span>${esc(t)}</span></button>`).join('')}${done?`<p class="fb"><b>${a===r.c?'Acertou.':'Errou.'}</b> ${esc(r.w[r.c])}</p>`:''}</div>`};
 function gabHTML(D){const qs=D.q;let ok=0;const items=qs.map((q,n)=>{const a=S.ans[q.id];if(a===q.c)ok++;
-  return `<div class="gi"><div class="qm"><b>Questão ${n+1}</b>${chip(q.d)}<span>Gabarito: <b>${LET[q.c]}</b> · Sua resposta: <b>${a==null?'em branco':LET[a]}</b> ${a===q.c?'✓':'✗'}</span></div><ul>${q.a.map((t,k)=>`<li class="${k===q.c?'c':'x'}"><span class="mk">${LET[k]} ${k===q.c?'✓':'✗'}</span><span>${esc(q.w[k])}</span></li>`).join('')}</ul></div>`}).join('');
+  return `<div class="gi"><div class="qm"><b>Questão ${n+1}</b>${chip(q.d)}${q.src?`<span class="qsrc">${esc(q.src)}</span>`:''}<span>Gabarito: <b>${LET[q.c]}</b> · Sua resposta: <b>${a==null?'em branco':LET[a]}</b> ${a===q.c?'✓':'✗'}</span></div><ul>${q.a.map((t,k)=>`<li class="${k===q.c?'c':'x'}"><span class="mk">${LET[k]} ${k===q.c?'✓':'✗'}</span><span>${esc(q.w[k])}</span></li>`).join('')}</ul></div>`}).join('');
  const reg=S.lr[D.date];
  return `<div class="gbar"><span class="score">${ok} de ${qs.length}</span><span class="sm2">${Math.round(100*ok/qs.length)}% de acertos</span><button id="lvReg"${reg?' disabled':''}>${reg?'Registrado no tracker':'Registrar no tracker de questões'}</button><button id="lvReset">Refazer as questões</button></div>${items}`}
 function lvRender(D){
@@ -631,7 +633,7 @@ function lvRender(D){
  let h='';
  if(D.rev.length)h+=`<section class="lvs" id="lv-rev"><h3>Revisão rápida</h3><p class="sm2" style="margin:-4px 0 12px">Revisão espaçada de 1, 7 e 30 dias. Toque em V ou F; a resposta aparece na hora.</p>${D.rev.map((r,k)=>revItem(r,k+1)).join('')}</section>`;
  D.topics.forEach((t,k)=>{h+=`<section class="lvs" id="lv-m${k}"><h3>${D.sim?'Simulado semanal':'Matéria '+(k+1)}</h3><div class="aula"><div class="ttl">${chip(t.d)}</div><h4 style="margin-top:4px">${esc(t.t)}</h4>${md(t.md)}</div></section>`});
- h+=`<section class="lvs" id="lv-q"><h3>${D.sim?'Simulado: '+D.q.length+' questões':'Questões do dia'}</h3><p class="sm2" style="margin:-4px 0 12px">Escolha uma alternativa em cada questão. O gabarito comentado fica no fim, separado.</p>`;
+ h+=`<section class="lvs" id="lv-q"><h3>${D.sim?'Simulado: '+D.q.length+' questões':'Questões do dia'}</h3><p class="sm2" style="margin:-4px 0 12px">Escolha uma alternativa em cada questão. As marcadas em verde foram adaptadas de provas anteriores do TJSP (Vunesp); as demais são inéditas no mesmo estilo. O gabarito comentado fica no fim, separado.</p>`;
  let tx=D.text&&D.q.findIndex(q=>q.e.startsWith('(Texto)'));
  D.q.forEach((q,n)=>{if(D.text&&n===tx)h+=`<div class="txt"><p><b>${esc(D.text.title)}</b></p>${D.text.body.split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('')}<p class="sm2" style="margin:0">${esc(D.text.note)}</p></div>`;h+=qHTML(q,n+1)});
  h+=`</section><section class="lvs" id="lv-gab" style="padding-bottom:28px"><h3>Gabarito comentado</h3><div id="lvG">${S.gab[D.date]?gabHTML(D):`<p>Responda às questões e depois toque no botão. Questões em branco contam como erradas.</p><button id="lvShow">Corrigir e ver gabarito comentado</button>`}</div></section>`;
